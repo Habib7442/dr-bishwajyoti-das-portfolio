@@ -198,19 +198,10 @@ export function Footer() {
           <p>
             © <CurrentYear /> {site.name}. All rights reserved.
           </p>
-          <p className="flex gap-3">
+          <p>
             <Link href="/privacy" className="underline-offset-4 hover:text-white hover:underline focus-visible:outline-accent">
               Privacy Policy
             </Link>
-            <span aria-hidden>·</span>
-            <a
-              href={footer.credit.href}
-              {...newTab}
-              className="underline-offset-4 hover:text-white hover:underline focus-visible:outline-accent"
-            >
-              {footer.credit.label}
-              <NewTabHint />
-            </a>
           </p>
         </div>
       </Reveal>

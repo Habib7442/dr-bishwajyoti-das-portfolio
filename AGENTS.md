@@ -228,7 +228,7 @@ For UI tasks, also include:
 - The booking CTA label is "Book on WhatsApp" when a WhatsApp number exists, and "Book Online" (Quickobook) until then.
 - The h1 is the hero headline only: "Clear Ears. Easy Breathing. Healthy Throat."
 - Name spelling is **Biswajyoti** (the repo folder name "bishwajyoti" is not the source).
-- Footer credit: "© Dr. Biswajyoti Das" plus "Website by Locallify".
+- Footer bottom row: "© Dr. Biswajyoti Das" plus the Privacy Policy link. No "Website by Locallify" credit (removed at the client's request).
 
 ---
 

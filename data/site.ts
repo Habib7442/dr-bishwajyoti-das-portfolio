@@ -568,7 +568,6 @@ export const footer = {
     youtube: "TODO",
     google: "TODO", // Google Business Profile link
   } as Record<SocialKey, string>,
-  credit: { label: "Website by Locallify", href: "https://locallifyagency.com" },
   disclaimer: "Information on this website is for general awareness and is not a substitute for a medical consultation.",
   closedNote: closedDays.length ? `${closedDays.join(" & ")} closed` : "",
 };
