@@ -28,8 +28,8 @@ export const site = {
   heroSub: "Dr. Biswajyoti Das treats ear, nose, throat and allergy problems for children, adults and seniors.",
   shortBio:
     "Personal, unhurried ENT and allergy care for children, adults and senior citizens at Nightingale Hospital, Meherpur.",
-  qualifications: "TODO (e.g. MBBS, MS ENT)",
-  experienceYears: "TODO",
+  qualifications: "MBBS, MS",
+  experienceYears: "14+", // shown as "14+" stat and "14+ years" in About
   registrationNo: "TODO",
 
   chamber: "Nightingale Hospital, Meherpur, Silchar, Assam",
@@ -108,7 +108,7 @@ export const about = {
     { label: "Available", value: quickFacts.hours },
     { label: "Fee", value: site.fee },
     { label: "Qualification", value: site.qualifications },
-    { label: "Experience", value: site.experienceYears },
+    { label: "Experience", value: `${site.experienceYears} years` },
     { label: "Speaks", value: languages },
     { label: "Registration", value: site.registrationNo },
   ] as AboutInfo[],
@@ -564,7 +564,7 @@ export const footer = {
   tagline: "ENT & Allergy Specialist in Silchar. Caring treatment for ear, nose, throat and allergy problems.",
   social: {
     facebook: "TODO",
-    instagram: "TODO",
+    instagram: "https://www.instagram.com/drbiplob_ent/",
     youtube: "TODO",
     google: "TODO", // Google Business Profile link
   } as Record<SocialKey, string>,

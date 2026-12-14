@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
-import { chamber, faq, site } from "@/data/site";
+import { chamber, faq, footer, site } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import { isTodo } from "@/lib/site-helpers";
 
@@ -147,7 +147,7 @@ export function buildJsonLd() {
         openingHoursSpecification,
         areaServed: { "@type": "City", name: "Silchar" },
         location: { "@id": ids.clinic },
-        sameAs: [site.onlineBooking],
+        sameAs: [site.onlineBooking, ...Object.values(footer.social).filter((v) => !isTodo(v))],
       }),
       clean({
         "@type": "MedicalClinic",
