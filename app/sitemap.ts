@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { reviewsState } from "@/data/reviews";
 import { scopeViews } from "@/data/scopeViews";
-import { site } from "@/data/site";
+import { services, site } from "@/data/site";
 
 // no lastModified: new Date() would break the prerender with cacheComponents on
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1),
     page("/services", 0.8),
+    ...services.map((s) => page(`/services/${s.slug}`, 0.7)),
     page("/about", 0.8),
     page("/chamber", 0.8),
     page("/book", 0.8),

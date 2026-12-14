@@ -45,7 +45,7 @@ export const scopeViews: ScopeView[] = [
     focus: { x: 40, y: 50 },
     rotate: 180,
     zoom: 1.1,
-    services: ["throat"],
+    services: ["laryngoscopy"],
   },
   {
     slug: "otoendoscopy",
@@ -58,7 +58,7 @@ export const scopeViews: ScopeView[] = [
     caption: "Otoendoscopy: a camera view of the eardrum",
     focus: { x: 64, y: 50 },
     zoom: 1.1,
-    services: ["ear"],
+    services: ["otoendoscopy", "ear-diseases"],
   },
   {
     slug: "normal-eardrum",
@@ -72,7 +72,7 @@ export const scopeViews: ScopeView[] = [
     // portrait photo of the scope monitor: square crop centred on the eardrum, screen edges left out
     focus: { x: 50, y: 50 },
     zoom: 1.1,
-    services: ["ear"],
+    services: ["otoendoscopy", "hearing-loss"],
   },
   {
     slug: "nasal-endoscopy",
@@ -86,7 +86,7 @@ export const scopeViews: ScopeView[] = [
     // photo of the scope monitor: the circle is centred on the scope image, leaving out the screen text and dark edges
     focus: { x: 63, y: 50 },
     zoom: 1.08,
-    services: ["sinus"],
+    services: ["nasal-endoscopy", "sinus-surgery"],
   },
   {
     slug: "adenoids",
@@ -100,7 +100,7 @@ export const scopeViews: ScopeView[] = [
     caption: "Enlarged adenoid tissue in a child, seen on diagnostic nasal endoscopy",
     focus: { x: 50, y: 50 },
     zoom: 1.12,
-    services: ["throat", "snoring"],
+    services: ["adenoids", "snoring"],
   },
   {
     slug: "faciomaxillary-fracture",

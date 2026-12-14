@@ -262,7 +262,7 @@ export const pages = {
     eyebrow: "What we treat",
     heading: "Our Services",
     description:
-      "Treatment for ear problems, hearing loss, sinus, allergy, tonsils, throat and voice, vertigo and snoring by Dr. Biswajyoti Das, ENT & Allergy Specialist at Nightingale Hospital, Meherpur, Silchar.",
+      "Ear diseases, hearing loss, sinus surgery, tonsils, adenoids, allergy, vertigo, snoring, nasal endoscopy, laryngoscopy and head & neck surgery by Dr. Biswajyoti Das, ENT specialist in Silchar.",
     filterLabel: "Filter services",
     // "Not sure?" card that fills the last row of the grid
     help: {
@@ -347,89 +347,398 @@ export const pages = {
   },
 };
 
-/** Base "Our Services" accordion. `problem` pre-selects the hero form's chip from "Book for this →". */
-export type ServiceIcon = "Ear" | "Wind" | "Flower2" | "Mic" | "RotateCw" | "BedDouble" | "ScanEye";
+/**
+ * Services: home accordion, /services cards, /services/<slug> detail pages, footer Treatments column.
+ * - `problem` pre-selects the booking form's chip ("Book for this →")
+ * - `filters` are the /services chips the card appears under (one card can sit under several)
+ * - `kind` picks the detail-page wording and the JSON-LD type (MedicalCondition vs MedicalProcedure)
+ * - `intro` / `signs` / `visit` fill the detail page; `related` links 3 other services by slug
+ * The list is the doctor's own (11 services + Snoring). Order = order everywhere (home shows the first `servicesVisible`).
+ */
+export type ServiceIcon = "Ear" | "Wind" | "Flower2" | "Mic" | "RotateCw" | "BedDouble" | "ScanEye" | "Stethoscope";
+export type ServiceFilter = "ear" | "nose" | "throat" | "allergy" | "endoscopy" | "surgery";
 export type Service = {
   slug: string;
   title: string;
-  /** label used in the footer "Treatments" column */
+  /** label used in the footer "Treatments" column, booking button and JSON-LD knowsAbout */
   shortTitle?: string;
   short: string;
   image: string;
   imageAlt: string;
   icon: ServiceIcon;
   problem: (typeof booking.problems)[number];
+  filters: ServiceFilter[];
+  kind: "condition" | "procedure";
+  intro: string[];
+  signs: string[];
+  visit: string[];
+  related: string[];
 };
 
-// TODO (not shown on the page): the doctor must confirm this list before launch; remove anything he doesn't offer
+// TODO (not shown on the page): the doctor to review the wording of intro / signs / visit on every service
 export const services: Service[] = [
   {
-    slug: "ear",
-    shortTitle: "Ear & Hearing",
-    title: "Ear Problems & Hearing Loss",
-    short: "Ear pain, discharge, ringing in the ears, blocked ears and hearing loss in children and adults.",
+    slug: "ear-diseases",
+    shortTitle: "Ear Diseases",
+    title: "Ear Diseases & Ear Infections",
+    short: "Ear pain, ear discharge, blocked ears, wax, ringing in the ears and repeated ear infections in children and adults.",
     image: "/images/services/ear.webp",
     imageAlt: "Illustration of a woman cupping her ear, struggling to hear",
     icon: "Ear",
     problem: "Ear",
+    filters: ["ear"],
+    kind: "condition",
+    intro: [
+      "Ear problems are among the most common reasons people visit an ENT doctor. They range from wax and outer-ear infections to middle-ear infections, a perforated eardrum and long-standing ear discharge.",
+      "Some settle quickly with the right care; others keep coming back if the cause is not found. A proper ear examination helps tell them apart.",
+    ],
+    signs: [
+      "Ear pain that lasts more than a day or two",
+      "Fluid, pus or blood coming from the ear",
+      "A blocked or full feeling in the ear",
+      "Ringing or buzzing in the ear",
+      "Ear infections that keep coming back, especially in children",
+      "Itching or swelling of the ear canal",
+    ],
+    visit: [
+      "The doctor asks about your symptoms, how long they have lasted and any earlier treatment.",
+      "Your ears are examined, with an otoendoscope (a thin camera) if a closer look is needed.",
+      "A hearing test may be advised if your hearing seems affected.",
+      "The doctor explains what he found and the treatment options in simple words.",
+    ],
+    related: ["hearing-loss", "otoendoscopy", "vertigo"],
   },
   {
-    slug: "sinus",
+    slug: "sinus-surgery",
     shortTitle: "Sinus",
-    title: "Sinus & Nasal Blockage",
-    short: "Sinusitis, blocked nose, frequent colds, nasal polyps and a bent nasal septum.",
+    title: "Sinusitis & Sinus Surgery",
+    short: "Sinusitis, blocked nose, facial pressure, nasal polyps and a bent nasal septum, from medical treatment to sinus surgery when needed.",
     image: "/images/services/sinus.webp",
     imageAlt: "Illustration of a man pressing the sides of his nose from sinus pressure",
     icon: "Wind",
     problem: "Nose",
+    filters: ["nose", "surgery"],
+    kind: "procedure",
+    intro: [
+      "Sinusitis is swelling of the air spaces around the nose. It can cause a blocked nose, thick discharge, facial pressure, headache and a reduced sense of smell. Nasal polyps and a bent septum (the wall between the nostrils) can cause similar problems.",
+      "Most people are treated with medicines first. When symptoms keep returning or do not settle, the doctor may discuss endoscopic sinus surgery or septum correction, and will explain whether surgery is right for you and what it involves.",
+    ],
+    signs: [
+      "A blocked nose on one or both sides for weeks",
+      "Pressure or pain around the cheeks, eyes or forehead",
+      "Thick nasal discharge or mucus running down the throat",
+      "Reduced sense of smell",
+      "Sinus infections that keep coming back",
+      "Breathing through the mouth most of the time",
+    ],
+    visit: [
+      "The doctor asks about your symptoms and any medicines you have already tried.",
+      "Your nose is examined, often with a nasal endoscopy to see inside clearly.",
+      "A CT scan of the sinuses may be advised if surgery is being considered.",
+      "The doctor explains the options, medical or surgical, and answers your questions.",
+    ],
+    related: ["nasal-endoscopy", "allergy", "snoring"],
   },
   {
     slug: "allergy",
     shortTitle: "Allergy",
-    title: "Allergy Testing & Treatment",
-    short: "Sneezing, runny nose, itchy eyes and dust or seasonal allergies. The cause is traced through testing, then treated.",
+    title: "Allergy & Allergic Rhinitis",
+    short: "Sneezing, runny or blocked nose, itchy eyes and dust or seasonal allergies. The cause is traced, then treated.",
     image: "/images/services/allergy.webp",
     imageAlt: "Illustration of a woman sneezing into a tissue near flowers",
     icon: "Flower2",
     problem: "Allergy",
+    filters: ["allergy", "nose"],
+    kind: "condition",
+    intro: [
+      "Allergic rhinitis is when the nose reacts to things in the air such as house dust, mites, pollen, mould or pet hair. It causes sneezing, a runny or blocked nose and itchy eyes, and often gets worse in certain seasons.",
+      "Finding out what triggers your allergy helps plan treatment and simple changes at home that reduce your exposure.",
+    ],
+    signs: [
+      "Repeated sneezing, especially in the morning",
+      "A runny or blocked nose that keeps coming back",
+      "Itchy nose, eyes or throat",
+      "Symptoms that get worse with dust or in certain seasons",
+      "Allergy symptoms that disturb sleep, work or school",
+    ],
+    visit: [
+      "The doctor asks when your symptoms happen and what seems to set them off.",
+      "Your nose and throat are examined to rule out other causes.",
+      "Allergy testing may be advised to find your triggers.",
+      "The doctor explains the treatment plan and how to reduce your exposure at home.",
+    ],
+    related: ["sinus-surgery", "nasal-endoscopy", "snoring"],
   },
   {
-    slug: "throat",
-    shortTitle: "Throat & Voice",
-    title: "Tonsils, Throat & Voice",
-    short: "Sore throat, tonsillitis, adenoids in children, hoarse voice and swallowing problems.",
+    slug: "tonsil-surgery",
+    shortTitle: "Tonsils",
+    title: "Tonsillitis & Tonsil Surgery",
+    short: "Sore throat, repeated tonsillitis and enlarged tonsils in children and adults, with tonsil surgery when it is needed.",
     image: "/images/services/throat.webp",
     imageAlt: "Illustration of a man holding his sore throat with a cup of warm tea",
     icon: "Mic",
     problem: "Throat",
+    filters: ["throat", "surgery"],
+    kind: "procedure",
+    intro: [
+      "The tonsils sit at the back of the throat. When they get infected (tonsillitis) they cause a sore throat, fever and pain on swallowing. In some people this keeps coming back, or the tonsils stay large and affect breathing or sleep.",
+      "Many cases are treated with medicines. When infections are frequent or the tonsils cause other problems, the doctor may discuss removing them (tonsillectomy), and will explain whether surgery is right for you or your child and what it involves.",
+    ],
+    signs: [
+      "Sore throat with fever that keeps coming back",
+      "Pain or difficulty swallowing",
+      "Swollen, red tonsils or white patches on them",
+      "Loud snoring or breathing pauses in sleep in children",
+      "Bad breath that does not go away",
+    ],
+    visit: [
+      "The doctor asks how often the throat infections happen and how they were treated.",
+      "Your throat, tonsils and neck are examined.",
+      "If surgery is being considered, the doctor explains what it involves and what to expect.",
+      "You get clear advice on the next steps and any tests needed.",
+    ],
+    related: ["adenoids", "laryngoscopy", "snoring"],
+  },
+  {
+    slug: "hearing-loss",
+    shortTitle: "Hearing",
+    title: "Hearing Problems & Hearing Loss",
+    short: "Difficulty hearing, muffled sound and hearing changes in children, adults and older people, assessed with a proper ear check.",
+    image: "/images/services/hearing-loss.webp",
+    imageAlt: "Illustration of an older man in a shawl straining to hear on his phone",
+    icon: "Ear",
+    problem: "Ear",
+    filters: ["ear"],
+    kind: "condition",
+    intro: [
+      "Hearing loss can happen at any age. In children it can affect speech and school; in older adults it often comes on slowly and family members notice it first. Wax, fluid behind the eardrum, infections, noise and age-related changes are some of the causes.",
+      "An ear examination and a hearing test help find out what kind of hearing loss it is, which guides the next steps.",
+    ],
+    signs: [
+      "Asking people to repeat themselves often",
+      "Turning the TV or phone volume up higher than others like",
+      "Muffled hearing in one or both ears",
+      "A child who does not respond to sounds or is slow to speak",
+      "Sudden change in hearing in one ear (see a doctor soon)",
+      "Ringing in the ears along with hearing difficulty",
+    ],
+    visit: [
+      "The doctor asks when the hearing change started and whether it affects one or both ears.",
+      "Your ears are examined, with an otoendoscope if needed.",
+      "A hearing test (audiometry) may be advised to measure your hearing.",
+      "The doctor explains the cause and the options, including hearing aid advice where relevant.",
+    ],
+    related: ["ear-diseases", "otoendoscopy", "vertigo"],
   },
   {
     slug: "vertigo",
     shortTitle: "Vertigo",
     title: "Vertigo & Dizziness",
-    short: "Spinning sensation, imbalance and dizziness linked to the inner ear.",
+    short: "A spinning feeling, imbalance and dizziness linked to the inner ear.",
     image: "/images/services/vertigo.webp",
     imageAlt: "Illustration of a woman feeling dizzy and steadying herself on a chair",
     icon: "RotateCw",
     problem: "Ear",
+    filters: ["ear"],
+    kind: "condition",
+    intro: [
+      "Vertigo is a feeling that you or the room is spinning. It often comes from the inner ear, which helps control balance. It can come on when you turn in bed, look up or stand up, and may come with nausea.",
+      "Finding where the dizziness comes from is the first step. Some causes are in the ear and some are not, so a careful check matters.",
+    ],
+    signs: [
+      "A spinning feeling when you move your head or turn in bed",
+      "Unsteadiness or feeling off-balance",
+      "Dizziness with nausea or vomiting",
+      "Dizziness with ringing in the ear or hearing changes",
+      "Repeated episodes of vertigo",
+    ],
+    visit: [
+      "The doctor asks what the dizziness feels like, when it happens and how long it lasts.",
+      "Your ears are examined and simple balance and eye-movement tests may be done.",
+      "A hearing test or other tests may be advised.",
+      "The doctor explains the likely cause and the treatment, including exercises where they help.",
+    ],
+    related: ["hearing-loss", "ear-diseases", "otoendoscopy"],
+  },
+  {
+    slug: "adenoids",
+    shortTitle: "Adenoids",
+    title: "Adenoid Treatment",
+    short: "Enlarged adenoids in children causing a blocked nose, mouth breathing, snoring and repeated ear problems.",
+    image: "/images/services/adenoids.webp",
+    imageAlt: "Illustration of a tired boy in bed breathing through his mouth while his mother comforts him",
+    icon: "Mic",
+    problem: "Throat",
+    filters: ["throat", "nose"],
+    kind: "condition",
+    intro: [
+      "Adenoids are tissue at the back of the nose, mostly in children. When they are enlarged they can block the nose, cause mouth breathing and snoring, and lead to repeated ear infections or fluid behind the eardrum.",
+      "Some children are treated with medicines and the adenoids shrink with age. When they keep causing problems, the doctor may discuss removing them (adenoidectomy), and will explain whether it is right for your child and what it involves.",
+    ],
+    signs: [
+      "Your child breathes through the mouth most of the time",
+      "Loud snoring or restless sleep",
+      "A blocked or runny nose that never fully clears",
+      "Repeated ear infections or reduced hearing",
+      "A nasal-sounding voice",
+    ],
+    visit: [
+      "The doctor asks about your child's breathing, sleep and ear problems.",
+      "The nose, throat and ears are examined. An endoscopy or X-ray may be advised to see the adenoids.",
+      "A hearing check may be advised if ear problems are present.",
+      "The doctor explains the options to you as a parent and answers your questions.",
+    ],
+    related: ["tonsil-surgery", "snoring", "ear-diseases"],
   },
   {
     slug: "snoring",
+    shortTitle: "Snoring",
     title: "Snoring & Sleep Problems",
     short: "Loud snoring, mouth breathing and disturbed sleep caused by nose or throat blockage.",
     image: "/images/services/snoring.webp",
     imageAlt: "Illustration of a man snoring while his wife covers her ear",
     icon: "BedDouble",
     problem: "Nose",
+    filters: ["nose"],
+    kind: "condition",
+    intro: [
+      "Snoring happens when air cannot flow freely through the nose and throat during sleep. A blocked nose, a bent septum, enlarged tonsils or adenoids and weight can all play a part.",
+      "Loud snoring with breathing pauses or daytime sleepiness is worth checking, as it can affect your health and your family's sleep.",
+    ],
+    signs: [
+      "Loud snoring most nights",
+      "Pauses in breathing, choking or gasping during sleep",
+      "Waking up tired or with a headache",
+      "Feeling sleepy during the day",
+      "A child who snores or breathes through the mouth at night",
+    ],
+    visit: [
+      "The doctor asks about your sleep and, if possible, what your family has noticed.",
+      "Your nose and throat are examined, with an endoscopy if needed.",
+      "A sleep study may be advised if breathing pauses are suspected.",
+      "The doctor explains what is causing the snoring and the options.",
+    ],
+    related: ["sinus-surgery", "adenoids", "tonsil-surgery"],
   },
   {
-    slug: "endoscopy",
-    title: "Endoscopic ENT Check-ups",
-    short: "A quick camera check of the nose and throat, done in the chamber, for a clear diagnosis.",
+    slug: "nasal-endoscopy",
+    shortTitle: "Nasal Endoscopy",
+    title: "Nasal Endoscopy",
+    short: "A thin camera check of the inside of the nose and sinus openings for a clear diagnosis.",
     image: "/images/services/endoscopy.webp",
     imageAlt: "Illustration of a calm patient having a nasal endoscopy check-up",
     icon: "ScanEye",
+    problem: "Nose",
+    filters: ["nose", "endoscopy"],
+    kind: "procedure",
+    intro: [
+      "A nasal endoscopy lets the doctor look deep inside the nose with a thin tube that has a camera and light at its tip. It shows the septum, the sinus openings and the back of the nose far more clearly than a regular check.",
+      "It is a short outpatient check. A numbing spray may be used first to make it more comfortable.",
+    ],
+    signs: [
+      "A blocked nose that does not clear",
+      "Repeated sinus problems or suspected nasal polyps",
+      "Nosebleeds that keep coming back",
+      "Reduced sense of smell",
+      "Before planning nose or sinus surgery",
+    ],
+    visit: [
+      "The doctor explains the check and answers your questions first.",
+      "A numbing spray may be used inside the nose.",
+      "The thin endoscope is passed gently into the nose while you sit comfortably.",
+      "The doctor shows and explains what he saw on the screen.",
+    ],
+    related: ["sinus-surgery", "allergy", "laryngoscopy"],
+  },
+  {
+    slug: "laryngoscopy",
+    shortTitle: "Laryngoscopy",
+    title: "Laryngoscopy",
+    short: "A camera check of the voice box and throat for hoarse voice, throat discomfort and swallowing problems.",
+    image: "/images/services/laryngoscopy.webp",
+    imageAlt: "Illustration of a man calmly having a laryngoscopy while a monitor shows the view of his voice box",
+    icon: "ScanEye",
+    problem: "Throat",
+    filters: ["throat", "endoscopy"],
+    kind: "procedure",
+    intro: [
+      "A laryngoscopy is a look at the voice box (larynx) and the back of the throat with a thin camera. It shows the vocal cords and the area around them clearly.",
+      "It helps find the cause of a hoarse voice, a feeling of something stuck in the throat or difficulty swallowing. A numbing spray may be used first to make it more comfortable.",
+    ],
+    signs: [
+      "A hoarse or changed voice for more than two or three weeks",
+      "A feeling of something stuck in the throat",
+      "Difficulty or pain when swallowing",
+      "Long-standing throat discomfort or cough",
+      "Voice strain in people who use their voice a lot, like teachers and singers",
+    ],
+    visit: [
+      "The doctor asks about your voice, throat and swallowing.",
+      "A numbing spray may be used in the nose or throat.",
+      "A thin endoscope is used to look at the voice box while you breathe and speak.",
+      "The doctor shows and explains what he saw and the next steps.",
+    ],
+    related: ["tonsil-surgery", "head-neck-tumour-surgery", "nasal-endoscopy"],
+  },
+  {
+    slug: "otoendoscopy",
+    shortTitle: "Otoendoscopy",
+    title: "Otoendoscopy",
+    short: "A magnified camera view of the ear canal and eardrum to find the cause of ear problems.",
+    image: "/images/services/otoendoscopy.webp",
+    imageAlt: "Illustration of a girl watching a screen while the doctor looks into her ear with a small camera",
+    icon: "Ear",
+    problem: "Ear",
+    filters: ["ear", "endoscopy"],
+    kind: "procedure",
+    intro: [
+      "An otoendoscopy uses a thin camera to look into the ear canal and at the eardrum on a screen. The magnified view helps spot infection, wax, a hole in the eardrum or fluid behind it.",
+      "It is a quick outpatient check, and you can see the view of your own ear on the screen.",
+    ],
+    signs: [
+      "Ear pain or discharge",
+      "Blocked ear or reduced hearing",
+      "A suspected hole in the eardrum",
+      "Repeated ear infections",
+      "Follow-up after ear treatment",
+    ],
+    visit: [
+      "The doctor asks about your ear symptoms.",
+      "The thin endoscope is placed at the opening of the ear canal while you sit still.",
+      "The magnified view of the ear canal and eardrum is shown on the screen.",
+      "The doctor explains what he saw and the treatment options.",
+    ],
+    related: ["ear-diseases", "hearing-loss", "vertigo"],
+  },
+  {
+    slug: "head-neck-tumour-surgery",
+    shortTitle: "Head & Neck",
+    title: "Head & Neck Tumour Surgery",
+    short: "Assessment of lumps and swellings in the neck, mouth, throat and salivary glands, with surgery when it is needed.",
+    image: "/images/services/head-neck.webp",
+    imageAlt: "Illustration of a doctor gently examining a woman's neck",
+    icon: "Stethoscope",
     problem: "Other",
+    filters: ["throat", "surgery"],
+    kind: "procedure",
+    intro: [
+      "Lumps and swellings can appear in the neck, mouth, throat, thyroid or salivary glands. Many are harmless, but any lump that does not go away should be checked by a specialist.",
+      "The doctor examines the area and may advise scans or a biopsy to find out what the lump is. If surgery is needed, he will explain whether it is right for you, what it involves and what to expect.",
+    ],
+    signs: [
+      "A lump in the neck that lasts more than two or three weeks",
+      "A sore or ulcer in the mouth that does not heal",
+      "A hoarse voice that does not get better",
+      "Difficulty or pain when swallowing",
+      "A swelling in front of the ear or under the jaw",
+    ],
+    visit: [
+      "The doctor asks about the lump or symptom and how long it has been there.",
+      "The neck, mouth and throat are examined, with an endoscopy if needed.",
+      "Scans, blood tests or a biopsy may be advised.",
+      "The doctor explains the findings and the options clearly, and answers your questions.",
+    ],
+    related: ["laryngoscopy", "tonsil-surgery", "nasal-endoscopy"],
   },
 ];
 
@@ -482,18 +791,16 @@ export const servicesVisible = 4;
 
 export const servicesIntro = "Treatment for common and long-standing ear, nose, throat and allergy problems, for all ages.";
 
-/**
- * Filter chips on /services (?type=ear …). Each matches services by their booking `problem`;
- * "Procedures" covers problem "Other" (the in-chamber endoscopy check-up).
- */
+/** Filter chips on /services (?type=ear …). A card shows under every chip listed in its `filters`. */
 export const serviceFilters = [
-  { key: "all", label: "All", problem: null },
-  { key: "ear", label: "Ear", problem: "Ear" },
-  { key: "nose", label: "Nose", problem: "Nose" },
-  { key: "throat", label: "Throat", problem: "Throat" },
-  { key: "allergy", label: "Allergy", problem: "Allergy" },
-  { key: "procedures", label: "Procedures", problem: "Other" },
-] as const satisfies readonly { key: string; label: string; problem: (typeof booking.problems)[number] | null }[];
+  { key: "all", label: "All" },
+  { key: "ear", label: "Ear" },
+  { key: "nose", label: "Nose" },
+  { key: "throat", label: "Throat" },
+  { key: "allergy", label: "Allergy" },
+  { key: "endoscopy", label: "Endoscopy" },
+  { key: "surgery", label: "Surgery" },
+] as const satisfies readonly { key: ServiceFilter | "all"; label: string }[];
 export type ServiceFilterKey = (typeof serviceFilters)[number]["key"];
 
 

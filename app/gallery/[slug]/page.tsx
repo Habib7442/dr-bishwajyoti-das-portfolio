@@ -26,7 +26,8 @@ export default async function GalleryItemPage({ params }: PageProps<"/gallery/[s
   const { slug } = await params;
   const v = scopeViews.find((x) => x.slug === slug);
   if (!v) notFound();
-  const related = services.filter((s) => v.services.includes(s.slug) || s.slug === "endoscopy");
+  // the services this view belongs to, plus the three camera checks
+  const related = services.filter((s) => v.services.includes(s.slug) || s.filters.includes("endoscopy"));
 
   return (
     <main>

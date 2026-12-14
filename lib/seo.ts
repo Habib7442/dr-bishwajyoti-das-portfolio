@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
-import { chamber, faq, footer, site } from "@/data/site";
+import { chamber, faq, footer, services, site, type Service } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import { isTodo } from "@/lib/site-helpers";
 
@@ -139,7 +139,7 @@ export function buildJsonLd() {
         image: `${site.url}/opengraph-image.jpg`,
         logo: `${site.url}/icons/android-chrome-512x512.png`,
         medicalSpecialty: "Otolaryngologic",
-        knowsAbout: ["Ear problems", "Hearing loss", "Sinusitis", "Allergy", "Tonsils", "Voice problems", "Vertigo", "Snoring"],
+        knowsAbout: services.map((s) => s.title),
         telephone,
         priceRange: site.fee,
         currenciesAccepted: "INR",
@@ -189,3 +189,32 @@ export function buildFaqJsonLd() {
 
 /** Serialize for <script type="application/ld+json">, escaping "<" as the Next.js JSON-LD guide recommends */
 export const jsonLdString = (data: object = buildJsonLd()) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+/** /services/<slug>: BreadcrumbList + MedicalWebPage about the condition or procedure, authored by the physician */
+export function buildServiceJsonLd(s: Service) {
+  const url = `${site.url}/services/${s.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+          { "@type": "ListItem", position: 3, name: s.title, item: url },
+        ],
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${s.title} in ${site.city}`,
+        description: s.short,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": ids.website },
+        author: { "@id": ids.physician },
+        about: { "@type": s.kind === "procedure" ? "MedicalProcedure" : "MedicalCondition", name: s.title },
+      },
+    ],
+  };
+}

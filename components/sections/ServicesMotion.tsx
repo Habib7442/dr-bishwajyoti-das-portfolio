@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
-import { ArrowRight, BedDouble, Ear, Flower2, Mic, Plus, RotateCw, ScanEye, Wind, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, Ear, Flower2, Mic, Plus, RotateCw, ScanEye, Stethoscope, Wind, type LucideIcon } from "lucide-react";
 import type { Service, ServiceIcon } from "@/data/site";
 import { ease } from "@/lib/motion";
 import { useReveal } from "@/lib/use-reveal";
@@ -13,7 +13,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { BookForLink } from "@/components/ui/book-for-link";
 import { CurveDivider } from "@/components/shapes/CurveDivider";
 
-const icons: Record<ServiceIcon, LucideIcon> = { Ear, Wind, Flower2, Mic, RotateCw, BedDouble, ScanEye };
+const icons: Record<ServiceIcon, LucideIcon> = { Ear, Wind, Flower2, Mic, RotateCw, BedDouble, ScanEye, Stethoscope };
 const fallbackBg = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
 
 export type ServiceRow = Service & { hasImage: boolean };

@@ -30,8 +30,7 @@ const fade = { duration: 0.2, ease };
  * "all" and no handler, so the prerendered HTML always lists every service.
  */
 export function ServicesGrid({ rows, help, filterLabel, active = "all", onSelect }: GridProps & { active?: ServiceFilterKey; onSelect?: (key: ServiceFilterKey) => void }) {
-  const problem = serviceFilters.find((f) => f.key === active)?.problem ?? null;
-  const visible = problem ? rows.filter((r) => r.problem === problem) : rows;
+  const visible = active === "all" ? rows : rows.filter((r) => r.filters.includes(active));
   const lg = (visible.length % 3 === 0 ? 3 : 3 - (visible.length % 3)) as 1 | 2 | 3;
   const md = (visible.length % 2 === 0 ? 2 : 1) as 1 | 2;
 
