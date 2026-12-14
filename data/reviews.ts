@@ -28,7 +28,7 @@ export const reviewSummary = {
   rating: null as number | null, // e.g. 4.8
   count: null as number | null, // e.g. 126
   source: "Google",
-  listingUrl: "", // the doctor's Google / Justdial listing URL
+  listingUrl: "https://www.google.com/search?kgmid=/g/11xrzdqv8z", // the doctor's Google Business Profile
   writeReviewUrl: "", // Google "write a review" link (g.page/r/…/review)
 };
 

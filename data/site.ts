@@ -873,7 +873,7 @@ export const footer = {
     facebook: "TODO",
     instagram: "https://www.instagram.com/drbiplob_ent/",
     youtube: "TODO",
-    google: "TODO", // Google Business Profile link
+    google: "https://www.google.com/search?kgmid=/g/11xrzdqv8z", // Google Business Profile (knowledge-graph id from the doctor's share link)
   } as Record<SocialKey, string>,
   disclaimer: "Information on this website is for general awareness and is not a substitute for a medical consultation.",
   closedNote: closedDays.length ? `${closedDays.join(" & ")} closed` : "",
