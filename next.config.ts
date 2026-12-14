@@ -16,8 +16,12 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   images: {
-    // placeholder photos; remove once real photos live in /public
-    remotePatterns: [new URL("https://images.unsplash.com/**")],
+    remotePatterns: [
+      // placeholder photos; remove once real photos live in /public
+      new URL("https://images.unsplash.com/**"),
+      // photos uploaded in the admin (Sanity CDN); the exact query string scripts/pull-content.ts adds
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**", search: "?w=1200&auto=format" },
+    ],
     qualities: [75, 80],
   },
   turbopack: {

@@ -45,7 +45,7 @@ export function Chamber({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
             <div>
               <p className={labelClass}>Consultation fee</p>
               <p className="mt-2 font-heading text-[40px] leading-none font-medium text-accent">{chamber.fee}</p>
-              <p className="mt-2 text-[13px] text-white/70">{chamber.feeNote}</p>
+              {chamber.feeNote && <p className="mt-2 text-[13px] text-white/70">{chamber.feeNote}</p>}
             </div>
             <div>
               <p className={labelClass}>Please bring</p>

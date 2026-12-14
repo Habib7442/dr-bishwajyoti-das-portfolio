@@ -25,9 +25,11 @@ const socialMeta: Record<SocialKey, { label: string; Icon: typeof Facebook }> = 
 
 /** "Meherpur Road, Birbal Bazar," / "Meherpur, Silchar, Assam 788015" (from data/site.ts) */
 const addressLines = [
-  `${site.address.street},`,
-  `${site.address.area}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}`,
-];
+  site.address.street && `${site.address.street},`,
+  [site.address.area, site.address.locality, [site.address.region, site.address.postalCode].filter(Boolean).join(" ")]
+    .filter(Boolean)
+    .join(", "),
+].filter(Boolean);
 
 /**
  * Navy footer under the sky CTA band (the colour change separates them, no divider). Rendered once in app/layout.tsx.

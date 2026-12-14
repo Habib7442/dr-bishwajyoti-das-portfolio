@@ -23,7 +23,8 @@ const years = (v: string) => (/^\d+$/.test(v.trim()) ? `${v.trim()}+ years` : v)
 const archShape = "rounded-[50%_50%_32px_32px/40%_40%_32px_32px]";
 
 function ArchPhoto() {
-  const hasPhoto = publicFileExists(about.portrait);
+  // the admin-uploaded photo (Sanity CDN) or the bundled one in /public
+  const hasPhoto = about.portrait.startsWith("https://cdn.sanity.io/") || publicFileExists(about.portrait);
   return (
     <ArchReveal
       className="relative mx-auto aspect-[4/5] w-full max-w-[300px] lg:max-w-[440px]"

@@ -1,0 +1,72 @@
+{
+  "name": "Dr. Biswajyoti Das",
+  "title": "ENT & Allergy Specialist",
+  "qualifications": "MBBS, MS",
+  "experienceYears": "14+",
+  "registrationNo": "",
+  "languages": "",
+  "bio": "",
+  "phone": "+91 98643 71333",
+  "whatsapp": "9864371333",
+  "whatsappMessage": "Hello Doctor, I'd like to book an appointment.",
+  "onlineBooking": "https://www.quickobook.com/chamber?doctorId=226615",
+  "fee": "₹500",
+  "feeNote": "Paid at the clinic",
+  "address": {
+    "hospital": "Nightingale Hospital",
+    "street": "Meherpur Road, Birbal Bazar",
+    "area": "Meherpur",
+    "locality": "Silchar",
+    "region": "Assam",
+    "postalCode": "788015"
+  },
+  "mapEmbed": "",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Nightingale+Hospital+Meherpur+Silchar",
+  "social": {
+    "facebook": "",
+    "instagram": "https://www.instagram.com/drbiplob_ent/",
+    "youtube": "",
+    "google": "https://www.google.com/search?kgmid=/g/11xrzdqv8z"
+  },
+  "schedule": [
+    {
+      "day": "Monday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Tuesday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Wednesday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Thursday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Friday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Saturday",
+      "open": "14:30",
+      "close": "21:00"
+    },
+    {
+      "day": "Sunday",
+      "open": null,
+      "close": null
+    }
+  ],
+  "portrait": {
+    "url": "https://cdn.sanity.io/images/7b8irdto/production/c47bbf3f10001df6219536a567f71e23f546f33e-1254x1254.webp?w=1200&auto=format",
+    "alt": "Dr. Biswajyoti Das, ENT & Allergy Specialist in Silchar"
+  }
+}

@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "content:pull": "tsx --env-file-if-exists=.env.local scripts/pull-content.ts",
+    "prebuild": "npm run content:pull",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -29,6 +31,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "zod": "^4.6.7"
   }
 }

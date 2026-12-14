@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
-import { chamber, conditions, faq, footer, pages, services, site, type Hub, type Service } from "@/data/site";
+import { chamber, conditions, faq, footer, pages, quickFacts, quickFactsShort, services, site, type Hub, type Service } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import { isTodo } from "@/lib/site-helpers";
 
@@ -15,8 +15,7 @@ import { isTodo } from "@/lib/site-helpers";
 
 const title = `${site.name} | ${site.title} in ${site.city}`;
 
-const description =
-  "Dr. Biswajyoti Das is an ENT doctor in Silchar treating ear, nose, throat, sinus, allergy and hearing problems at Nightingale Hospital, Meherpur. Mon–Sat, 2:30–9 PM. Book on WhatsApp.";
+const description = `${site.name} is an ENT doctor in ${site.city} treating ear, nose, throat, sinus, allergy and hearing problems at ${quickFacts.place}. ${quickFactsShort.hours.replace(" · ", ", ")}. Book on WhatsApp.`;
 
 const keywords = [
   "ENT doctor in Silchar",
@@ -104,10 +103,10 @@ const telephone = isTodo(site.phone) ? undefined : site.phone.replace(/\s/g, "")
 
 const address = {
   "@type": "PostalAddress",
-  streetAddress: `${site.address.hospital}, ${site.address.street}, ${site.address.area}`,
+  streetAddress: [site.address.hospital, site.address.street, site.address.area].filter(Boolean).join(", "),
   addressLocality: site.address.locality,
-  addressRegion: site.address.region,
-  postalCode: site.address.postalCode,
+  addressRegion: site.address.region || undefined,
+  postalCode: site.address.postalCode || undefined,
   addressCountry: site.address.country,
 };
 

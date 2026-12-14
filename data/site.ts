@@ -1,12 +1,89 @@
 /**
- * ALL editable site content lives here.
- * Any value starting with "TODO" renders as a clearly visible placeholder on the site.
- * Swap image URLs for the doctor's real photos (put them in /public and use "/photo.jpg").
+ * Site content.
+ *
+ * The doctor's profile, contacts, address, timings, fee, social links and portrait are edited in the
+ * admin panel ("My Profile & Chamber") and stored in Sanity. `scripts/pull-content.ts` copies them into
+ * data/generated/settings.json before every build; this file turns that snapshot into `site`, `about`,
+ * `chamber`, `quickFacts` and `footer.social` (same shapes as before, so components don't change).
+ * An empty field becomes "TODO", which the site hides or shows as a placeholder.
+ *
+ * Everything else below (services, hubs, FAQs, pages…) is still edited here until its CMS phase.
  */
 
 import { formatTime } from "@/lib/chamber-hours";
+import type { ContentSettings } from "@/lib/content-schema";
+import snapshot from "./generated/settings.json";
+
+const settings = snapshot as ContentSettings;
 
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+
+/** empty admin field → "TODO" (hidden / placeholder on the site, never sent to JSON-LD) */
+const orTodo = (v: string) => v.trim() || "TODO";
+
+const addr = settings.address;
+const city = addr.locality;
+/** "Nightingale Hospital, Meherpur" */
+const place = [addr.hospital, addr.area].filter(Boolean).join(", ");
+
+/* ---------- timings, derived from the weekly schedule ---------- */
+
+const DAY_SHORT: Record<ChamberDay["day"], string> = {
+  Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri", Saturday: "Sat", Sunday: "Sun",
+};
+
+/** Open days grouped by identical hours; the summary uses the largest group (ties: the earliest) */
+const hourGroups = (() => {
+  const groups: { open: string; close: string; days: number[] }[] = [];
+  settings.schedule.forEach((d, i) => {
+    if (!d.open || !d.close) return;
+    const g = groups.find((x) => x.open === d.open && x.close === d.close);
+    if (g) g.days.push(i);
+    else groups.push({ open: d.open, close: d.close, days: [i] });
+  });
+  return groups;
+})();
+const mainGroup = hourGroups.reduce<(typeof hourGroups)[number] | undefined>((a, g) => (!a || g.days.length > a.days.length ? g : a), undefined);
+
+/** [0,1,2,3,4,5] → "Mon–Sat" / "Monday – Saturday"; gaps → "Mon, Wed–Fri" */
+function dayRange(days: number[], long: boolean) {
+  if (days.length === 7) return long ? "Every day" : "Daily";
+  const name = (i: number) => (long ? settings.schedule[i].day : DAY_SHORT[settings.schedule[i].day]);
+  const runs: number[][] = [];
+  for (const d of days) {
+    const last = runs.at(-1);
+    if (last && d === last.at(-1)! + 1) last.push(d);
+    else runs.push([d]);
+  }
+  return runs.map((r) => (r.length === 1 ? name(r[0]) : `${name(r[0])}${long ? " – " : "–"}${name(r.at(-1)!)}`)).join(", ");
+}
+
+/** "14:30","21:00" → "2:30–9:00 PM" (short: "2:30–9 PM"); different halves → "10:00 AM–1:00 PM" */
+function timeRange(open: string, close: string, short: boolean) {
+  const fmt = (t: string) => (short ? formatTime(t).replace(":00 ", " ") : formatTime(t));
+  const [a, b] = [fmt(open), fmt(close)];
+  const [aTime, aHalf] = a.split(" ");
+  return aHalf === b.split(" ")[1] ? `${aTime}–${b}` : `${a}–${b}`;
+}
+
+const timings = mainGroup
+  ? {
+      days: dayRange(mainGroup.days, true),
+      hours: `${formatTime(mainGroup.open)} – ${formatTime(mainGroup.close)}`,
+      quick: `${dayRange(mainGroup.days, false)} · ${timeRange(mainGroup.open, mainGroup.close, false)}`,
+      quickShort: `${dayRange(mainGroup.days, false)} · ${timeRange(mainGroup.open, mainGroup.close, true)}`,
+    }
+  : { days: "By appointment", hours: "please call to confirm", quick: "Call for timings", quickShort: "Call for timings" };
+
+/** every group, for sentences: "Monday – Saturday, 2:30 PM – 9:00 PM and Sunday, 10:00 AM – 1:00 PM" */
+const allTimings = hourGroups
+  .map((g) => `${dayRange(g.days, true)}, ${formatTime(g.open)} – ${formatTime(g.close)}`)
+  .join(" and ");
+
+const closedDayNames = settings.schedule.filter((d) => !d.open).map((d) => d.day);
+const allAfternoon = hourGroups.every((g) => g.open >= "12:00" && g.close >= "17:00");
+
+/* ---------- exports ---------- */
 
 export const site = {
   // Canonical origin for metadata, og:image, JSON-LD, sitemap and robots (server-side only).
@@ -20,66 +97,63 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://dr-bishwajyoti-das-portfolio.vercel.app"),
 
-  name: "Dr. Biswajyoti Das",
-  title: "ENT & Allergy Specialist",
-  city: "Silchar",
-  tagline: "ENT & Allergy Specialist in Silchar",
-  heroEyebrow: "ENT & Allergy Specialist · Silchar",
-  heroSub: "Dr. Biswajyoti Das treats ear, nose, throat and allergy problems for children, adults and seniors.",
-  shortBio:
-    "Personal, unhurried ENT and allergy care for children, adults and senior citizens at Nightingale Hospital, Meherpur.",
-  qualifications: "MBBS, MS",
-  experienceYears: "14+", // shown as "14+" stat and "14+ years" in About
-  registrationNo: "TODO",
+  name: settings.name,
+  title: settings.title,
+  city,
+  tagline: `${settings.title} in ${city}`,
+  heroEyebrow: `${settings.title} · ${city}`,
+  heroSub: `${settings.name} treats ear, nose, throat and allergy problems for children, adults and seniors.`,
+  shortBio: `Personal, unhurried ENT and allergy care for children, adults and senior citizens at ${place}.`,
+  qualifications: orTodo(settings.qualifications),
+  experienceYears: orTodo(settings.experienceYears), // shown as "14+" stat and "14+ years" in About
+  registrationNo: orTodo(settings.registrationNo),
 
-  chamber: "Nightingale Hospital, Meherpur, Silchar, Assam",
-  address: {
-    hospital: "Nightingale Hospital",
-    street: "Meherpur Road, Birbal Bazar",
-    area: "Meherpur",
-    locality: "Silchar",
-    region: "Assam",
-    postalCode: "788015", // verify Meherpur PIN
+  chamber: [addr.hospital, addr.area, addr.locality, addr.region].filter(Boolean).join(", "),
+  address: { ...addr, country: "IN" }, // empty parts are skipped where the address is shown
+  days: timings.days, // main group, e.g. "Monday – Saturday"
+  hours: timings.hours, // e.g. "2:30 PM – 9:00 PM"
+  fee: settings.fee,
 
-    country: "IN",
-  },
-  days: "Monday – Saturday",
-  hours: "2:30 PM – 9:00 PM",
-  fee: "₹500",
-
-  phone: "+91 98643 71333", // e.g. "+91 98XXXXXXXX"
-  whatsapp: "9864371333", // 10-digit Indian mobile number, no +91 (e.g. "98XXXXXXXX"); links add 91 automatically
-  whatsappMessage: "Hello Doctor, I'd like to book an appointment.",
-  onlineBooking: "https://www.quickobook.com/chamber?doctorId=226615",
-  mapEmbed: "TODO", // Google Maps → Share → Embed a map → copy the src="..." URL
-  mapLink: "https://www.google.com/maps/search/?api=1&query=Nightingale+Hospital+Meherpur+Silchar",
+  phone: orTodo(settings.phone), // e.g. "+91 98XXXXXXXX"
+  whatsapp: orTodo(settings.whatsapp), // 10 digits, no +91; links add 91 automatically
+  whatsappMessage: settings.whatsappMessage || "Hello Doctor, I'd like to book an appointment.",
+  // the fallback for every booking link while the numbers are TODO; /book if the admin clears it
+  onlineBooking: settings.onlineBooking || "/book",
+  mapEmbed: orTodo(settings.mapEmbed), // Google Maps → Share → Embed a map → the src="..." URL
+  mapLink:
+    settings.mapLink ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([addr.hospital, addr.area, city].filter(Boolean).join(" "))}`,
 
   images: {
     // decorative background illustration (2400×1350 recommended); alt is empty on purpose
     hero: { src: "/images/hero-ear-cool.webp", alt: "" },
-    chamber: { src: unsplash("1519494026892-80bbd2d6fd0d"), alt: "Hospital reception desk (placeholder for Nightingale Hospital)" },
+    chamber: { src: unsplash("1519494026892-80bbd2d6fd0d"), alt: `Hospital reception desk (placeholder for ${addr.hospital})` },
   },
 };
 
 /** Short facts shown as pills in the hero */
 export const quickFacts = {
-  place: "Nightingale Hospital, Meherpur",
-  hours: "Mon–Sat · 2:30–9:00 PM",
-  fee: "Fee ₹500",
+  place,
+  hours: timings.quick, // "Mon–Sat · 2:30–9:00 PM"
+  fee: `Fee ${settings.fee}`,
 };
 
 /** Shorter quick-fact labels for phones (below md) */
 export const quickFactsShort: Record<keyof typeof quickFacts, string> = {
-  place: "Nightingale Hospital",
-  hours: "Mon–Sat · 2:30–9 PM",
-  fee: "₹500",
+  place: addr.hospital,
+  hours: timings.quickShort, // "Mon–Sat · 2:30–9 PM"
+  fee: settings.fee,
 };
 
 /** Section "Meet Your Doctor" band. Anything still starting with TODO is hidden on the page. */
 export type AboutInfo = { label: string; value: string };
 export type ApproachIcon = "Ear" | "MessagesSquare" | "HandHeart";
 
-const languages = "TODO: confirm with the doctor — Bengali, English, Hindi?";
+const languages = orTodo(settings.languages);
+const bio = settings.bio
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
 
 export const about = {
   eyebrow: "Meet your doctor",
@@ -87,16 +161,14 @@ export const about = {
   statement: { lead: "Good treatment starts with", accent: "listening." },
   name: site.name,
   role: site.title,
-  // shown on a base arch, no filters. A background-removed /images/doctor/portrait.png looks best: change this path when it arrives.
-  portrait: "/images/doctor/portrait.webp",
-  portraitAlt: "Dr. Biswajyoti Das, ENT & Allergy Specialist in Silchar",
+  // the photo uploaded in the admin (Sanity CDN); the bundled photo until one is set
+  portrait: settings.portrait?.url ?? "/images/doctor/portrait.webp",
+  portraitAlt: settings.portrait?.alt || `${site.name}, ${site.title} in ${city}`,
   qualifications: site.qualifications,
   experienceYears: site.experienceYears,
   registration: site.registrationNo,
   languages,
-  bio: [
-    "TODO: 2–3 short sentences in the doctor's own words about his training, experience and how he treats patients.",
-  ],
+  bio: bio.length ? bio : ["TODO: 2–3 short sentences in the doctor's own words (add them in the admin)."],
   approach: [
     { icon: "Ear", title: "Listens first", text: "Takes time to understand your problem before suggesting any treatment." },
     { icon: "MessagesSquare", title: "Explains clearly", text: "Tells you what is wrong and what the options are, in simple words." },
@@ -108,7 +180,7 @@ export const about = {
     { label: "Available", value: quickFacts.hours },
     { label: "Fee", value: site.fee },
     { label: "Qualification", value: site.qualifications },
-    { label: "Experience", value: `${site.experienceYears} years` },
+    { label: "Experience", value: site.experienceYears === "TODO" ? "TODO" : `${site.experienceYears} years` },
     { label: "Speaks", value: languages },
     { label: "Registration", value: site.registrationNo },
   ] as AboutInfo[],
@@ -126,24 +198,18 @@ export const chamber = {
   eyebrow: "Chamber & timings",
   titleLine1: "Visit the",
   titleLine2: "Chamber", // accent
-  intro: "Consultations run every afternoon and evening except Sunday at Nightingale Hospital, Meherpur.",
-  hospital: "Nightingale Hospital",
-  address: "Meherpur, Silchar, Assam", // TODO (not shown as TODO): full street address + PIN from the doctor
-  mapsQuery: "Nightingale Hospital Meherpur Silchar",
+  intro: `Consultations run ${allAfternoon ? "every afternoon and evening" : "every day"}${
+    closedDayNames.length ? ` except ${closedDayNames.join(" and ")}` : ""
+  } at ${place}.`,
+  hospital: addr.hospital,
+  address: [addr.area, addr.locality, addr.region].filter(Boolean).join(", "),
+  mapsQuery: [addr.hospital, addr.area, city].filter(Boolean).join(" "),
   timeZone: "Asia/Kolkata",
-  schedule: [
-    { day: "Monday", open: "14:30", close: "21:00" },
-    { day: "Tuesday", open: "14:30", close: "21:00" },
-    { day: "Wednesday", open: "14:30", close: "21:00" },
-    { day: "Thursday", open: "14:30", close: "21:00" },
-    { day: "Friday", open: "14:30", close: "21:00" },
-    { day: "Saturday", open: "14:30", close: "21:00" },
-    { day: "Sunday", open: null, close: null },
-  ] as ChamberDay[],
+  schedule: settings.schedule as ChamberDay[],
   fee: site.fee,
-  feeNote: "Paid at the clinic",
+  feeNote: settings.feeNote, // may be empty: then not shown
   bringList: ["Old prescriptions and test reports", "List of medicines you take now", "Hearing test or X-ray/CT reports, if any"],
-  whatsappMessage: "Hello Doctor, I'd like to book an appointment at Nightingale Hospital, Meherpur.",
+  whatsappMessage: `Hello Doctor, I'd like to book an appointment at ${place}.`,
 };
 
 /** Soft "Who We Help" band. `problem` pre-selects the hero form's chip from the card link. */
@@ -255,7 +321,7 @@ export const pages = {
     intro: "Choose your problem, a day and a time slot, then send the request on WhatsApp. You can also call or book online.",
     altHeading: "Prefer another way?",
     description:
-      "Book an appointment with Dr. Biswajyoti Das, ENT & Allergy Specialist in Silchar, at Nightingale Hospital, Meherpur. Mon–Sat, 2:30–9 PM.",
+      `Book an appointment with ${site.name}, ${site.title} in ${site.city}, at ${quickFacts.place}. ${quickFactsShort.hours.replace(" · ", ", ")}.`,
   },
   services: {
     title: "ENT Services in Silchar", // → "ENT Services in Silchar | Dr. Biswajyoti Das"
@@ -311,12 +377,12 @@ export const pages = {
   chamber: {
     title: "Chamber, Timings & Fee",
     description:
-      "Visit Dr. Biswajyoti Das, ENT & Allergy Specialist, at Nightingale Hospital, Meherpur, Silchar. Mon–Sat, 2:30–9 PM. Consultation fee ₹500. Map and directions.",
+      `Visit ${site.name}, ${site.title}, at ${quickFacts.place}, ${site.city}. ${quickFactsShort.hours.replace(" · ", ", ")}. Consultation fee ${site.fee}. Map and directions.`,
   },
   faq: {
     title: "Frequently Asked Questions",
     description:
-      "Answers about booking, timings, fees and visiting Dr. Biswajyoti Das, ENT & Allergy Specialist at Nightingale Hospital, Meherpur, Silchar.",
+      `Answers about booking, timings, fees and visiting ${site.name}, ${site.title} at ${quickFacts.place}, ${site.city}.`,
   },
   blog: {
     title: "ENT & Allergy Health Blog",
@@ -358,7 +424,7 @@ export const pages = {
   about: {
     title: "About the Doctor",
     description:
-      "Meet Dr. Biswajyoti Das, ENT & Allergy Specialist in Silchar, seeing children, adults and senior citizens at Nightingale Hospital, Meherpur.",
+      `Meet ${site.name}, ${site.title} in ${site.city}, seeing children, adults and senior citizens at ${quickFacts.place}.`,
   },
 };
 
@@ -933,7 +999,15 @@ export type FaqItem = { id: string; q: string; a: string };
 
 const closedDays = chamber.schedule.filter((d) => d.open === null).map((d) => d.day);
 const sameDayCutoff = formatTime(`${String(booking.sameDayCutoffHour).padStart(2, "0")}:00`);
-export const fullAddress = `${site.address.hospital}, ${site.address.street}, ${site.address.area}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}`;
+export const fullAddress = [
+  site.address.hospital,
+  site.address.street,
+  site.address.area,
+  site.address.locality,
+  [site.address.region, site.address.postalCode].filter(Boolean).join(" "),
+]
+  .filter(Boolean)
+  .join(", ");
 
 export const faq = {
   eyebrow: "Good to know",
@@ -945,14 +1019,16 @@ export const faq = {
     {
       id: "timings",
       q: "What are the consultation timings?",
-      a: `${site.name} sees patients ${site.days}, ${site.hours}, at ${site.address.hospital}, ${site.address.area}, ${site.address.locality}.${
+      a: `${site.name} sees patients ${allTimings || `${site.days}, ${site.hours}`}, at ${site.address.hospital}, ${site.address.area}, ${site.address.locality}.${
         closedDays.length ? ` The chamber is closed on ${closedDays.join(" and ")}s.` : ""
       }`,
     },
     {
       id: "fee",
       q: "What is the consultation fee?",
-      a: `The consultation fee is ${site.fee}, ${chamber.feeNote.charAt(0).toLowerCase()}${chamber.feeNote.slice(1)}.`,
+      a: chamber.feeNote
+        ? `The consultation fee is ${site.fee}, ${chamber.feeNote.charAt(0).toLowerCase()}${chamber.feeNote.slice(1)}.`
+        : `The consultation fee is ${site.fee}.`,
     },
     {
       id: "booking",
@@ -993,11 +1069,12 @@ export const footer = {
   ctaText: `${quickFacts.hours} · ${quickFacts.place}`,
   whatsappMessage: site.whatsappMessage,
   tagline: "ENT & Allergy Specialist in Silchar. Caring treatment for ear, nose, throat and allergy problems.",
+  // edited in the admin; google = the Google Business Profile link
   social: {
-    facebook: "TODO",
-    instagram: "https://www.instagram.com/drbiplob_ent/",
-    youtube: "TODO",
-    google: "https://www.google.com/search?kgmid=/g/11xrzdqv8z", // Google Business Profile (knowledge-graph id from the doctor's share link)
+    facebook: orTodo(settings.social.facebook),
+    instagram: orTodo(settings.social.instagram),
+    youtube: orTodo(settings.social.youtube),
+    google: orTodo(settings.social.google),
   } as Record<SocialKey, string>,
   disclaimer: "Information on this website is for general awareness and is not a substitute for a medical consultation.",
   closedNote: closedDays.length ? `${closedDays.join(" & ")} closed` : "",

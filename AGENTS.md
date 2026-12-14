@@ -54,7 +54,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
 16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
 
-Do not overbuild. No blog engine or article pages yet (only the `/blog` "Coming soon" list), no CMS, no admin panel, no login, no database, no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
+Do not overbuild. No blog engine or article pages yet (only the `/blog` "Coming soon" list), no admin panel, login or database in this repo (the CMS is a separate project, `../dr-biswajyoti-das-admin`, see §4 and §6), no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
 
 ---
 
@@ -127,7 +127,9 @@ For UI tasks, also include:
 
 ## 4. Content rules
 
-- **All content lives in `data/site.ts`**: doctor info, services, highlights, audiences, FAQs and every image path. Components never hard-code copy that belongs in data.
+- **All content is read from `data/site.ts`**: doctor info, services, highlights, audiences, FAQs and every image path. Components never hard-code copy that belongs in data.
+- **Profile & chamber come from the CMS.** The doctor edits name, title, qualifications, experience, registration, languages, bio, phone, WhatsApp, booking link, fee, address, map links, weekly schedule, social links and portrait in the admin panel (`../dr-biswajyoti-das-admin`, stored in Sanity). `scripts/pull-content.ts` writes them to `data/generated/settings.json` before every build, and the top of `data/site.ts` adapts that snapshot into `site`, `about`, `chamber`, `quickFacts` and `footer.social`. Don't hand-edit those values in `site.ts` or the JSON: change them in the admin. An empty admin field becomes `"TODO"`. `site.days`, `site.hours` and the quick-fact hours are derived from `schedule`.
+- Services, hubs, conditions, FAQs, reviews and gallery are still edited in `data/*.ts` until their CMS phases.
 - Reviews live in `data/reviews.ts`.
 - **Placeholders:** any value starting with `TODO` must render as a *visible* placeholder (the `todo` utility / `<Field>`). Never replace a TODO with an invented value.
 - **Never invent facts about the doctor.** This covers qualifications, years of experience, registration number, memberships, awards, phone numbers, success rates and patient counts. If something is unknown, leave it as TODO.
@@ -160,7 +162,7 @@ For UI tasks, also include:
 
 ## 6. Responsibilities and boundaries
 
-- **Static site.** Every page is prerendered at build time. No API routes, no server actions, no database, no runtime data fetching.
+- **Static site.** Every page is prerendered at build time. No API routes, no server actions, no database, no runtime data fetching. The only fetch is build time: the `prebuild` script (`npm run content:pull`) reads Sanity with a read-only token. On Vercel a failed pull fails the build (the previous deployment stays live); locally it keeps the committed snapshot.
 - Booking is done with links only:
   - WhatsApp: `https://wa.me/<number>?text=<prefilled message>`
   - Phone: `tel:`
@@ -170,7 +172,7 @@ For UI tasks, also include:
   - state, effects or browser APIs: the navbar's scroll state, accordion hover, carousels
   - Motion components
 - Keep client components small and leaf-level.
-- No secrets exist in this project. `NEXT_PUBLIC_SITE_URL` (the canonical domain) is the only env var.
+- Env vars (see `.env.example`): `NEXT_PUBLIC_SITE_URL` (canonical domain), and `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_READ_TOKEN` (the `website-read` Viewer token). The token is used only by `scripts/pull-content.ts`; never reference it from app code.
 - Don't add third-party scripts or trackers, or any Google Maps JS API. The map is a plain `<iframe>` embed URL taken from `site.mapEmbed`.
 
 ---
@@ -196,7 +198,7 @@ For UI tasks, also include:
 - a carousel library other than Embla
 - jQuery, GSAP, Lottie
 - a form library or form backend
-- a CMS
+- a CMS SDK inside the site (content arrives only through the build-time snapshot)
 - `<img>` tags
 
 ---
@@ -247,8 +249,9 @@ components/
   ui/           shadcn primitives + Pill, RotatingBadge, IconButton
   shapes/       BlobMask, ArchFrame, CurveDivider
   icons/        Ear, Nose, Throat, Allergy
-data/           site.ts (all content + image paths) · reviews.ts
-lib/            utils.ts (cn) · site-helpers.ts (links, isTodo) · motion.ts (fadeUp, stagger, wordReveal)
+data/           site.ts (all content + image paths) · reviews.ts · generated/settings.json (CMS snapshot, committed)
+lib/            utils.ts (cn) · site-helpers.ts (links, isTodo) · motion.ts (fadeUp, stagger, wordReveal) · content-schema.ts (zod, build time only)
+scripts/        pull-content.ts (Sanity → data/generated/settings.json, runs as prebuild)
 prompts/        approved implementation prompts
 reference/      design.png
 ```
