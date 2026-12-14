@@ -168,7 +168,7 @@ function ReviewsFallback({ headingAs: Heading }: HeadingProps) {
           )}
           {listingUrl && (
             <Pill href={listingUrl} variant="outline-light">
-              See listing
+              See Google reviews
             </Pill>
           )}
         </div>
