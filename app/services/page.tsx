@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { Cta } from "@/components/sections/Cta";
 import { serviceRows } from "@/components/sections/Services";
-import { ServicesFilterable, ServicesGrid, type ServicesHelp } from "@/components/sections/ServicesExplorer";
+import { ServicesFilterable, ServicesGrid } from "@/components/sections/ServicesExplorer";
+import { HubLinks } from "@/components/sections/ServiceHub";
 import { WhoWeHelp } from "@/components/sections/WhoWeHelp";
-import { pages, servicesIntro, site } from "@/data/site";
+import { pages, servicesIntro } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
-import { telHref, whatsappUrl } from "@/lib/site-helpers";
+import { buildServicesHelp } from "@/lib/services-help";
 
 const page = pages.services;
 
@@ -13,21 +14,7 @@ export const metadata = pageMetadata({ title: page.title, description: page.desc
 
 export default function ServicesPage() {
   const rows = serviceRows();
-  const help: ServicesHelp = {
-    eyebrow: page.help.eyebrow,
-    chat: page.help.chat,
-    title: page.help.title,
-    text: page.help.text,
-    whatsappLabel: page.help.whatsappLabel,
-    whatsappHref: whatsappUrl(page.help.whatsappMessage) ?? site.onlineBooking,
-    quickLabel: page.help.quickLabel,
-    // each pill opens WhatsApp with its question prefilled; none while the WhatsApp number is TODO
-    quick: page.help.quickQuestions.flatMap((q) => {
-      const href = whatsappUrl(q);
-      return href ? [{ label: q, href }] : [];
-    }),
-    call: telHref ? { href: telHref, label: `Call ${site.phone}` } : null,
-  };
+  const help = buildServicesHelp();
   const grid = { rows, help, filterLabel: page.filterLabel };
 
   return (
@@ -45,6 +32,7 @@ export default function ServicesPage() {
             {page.heading}
           </h1>
           <p className="mt-6 max-w-[46ch] text-[15px] leading-[1.65] text-ink/75">{servicesIntro}</p>
+          <HubLinks />
 
           {/* ?type=… is read on the client; the prerendered fallback lists every service (good for SEO and no-JS) */}
           <Suspense fallback={<ServicesGrid {...grid} />}>

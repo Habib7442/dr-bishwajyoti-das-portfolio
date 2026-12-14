@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
-import { chamber, faq, footer, services, site, type Service } from "@/data/site";
+import { chamber, conditions, faq, footer, pages, services, site, type Hub, type Service } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import { isTodo } from "@/lib/site-helpers";
 
@@ -190,31 +190,77 @@ export function buildFaqJsonLd() {
 /** Serialize for <script type="application/ld+json">, escaping "<" as the Next.js JSON-LD guide recommends */
 export const jsonLdString = (data: object = buildJsonLd()) => JSON.stringify(data).replace(/</g, "\\u003c");
 
-/** /services/<slug>: BreadcrumbList + MedicalWebPage about the condition or procedure, authored by the physician */
-export function buildServiceJsonLd(s: Service) {
-  const url = `${site.url}/services/${s.slug}`;
+type Crumb = { name: string; path: string };
+type About = { "@type": "MedicalCondition" | "MedicalProcedure"; name: string };
+
+/** BreadcrumbList (Home › …crumbs) + MedicalWebPage authored by the physician. Paths start with "/". */
+function buildPageJsonLd({ crumbs, name, description, about }: { crumbs: Crumb[]; name: string; description: string; about: About | About[] }) {
+  const url = `${site.url}${crumbs[crumbs.length - 1].path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
-          { "@type": "ListItem", position: 3, name: s.title, item: url },
-        ],
+        itemListElement: [{ name: "Home", path: "" }, ...crumbs].map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.name,
+          item: `${site.url}${c.path}`,
+        })),
       },
       {
         "@type": "MedicalWebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `${s.title} in ${site.city}`,
-        description: s.short,
+        name,
+        description,
         inLanguage: "en-IN",
         isPartOf: { "@id": ids.website },
         author: { "@id": ids.physician },
-        about: { "@type": s.kind === "procedure" ? "MedicalProcedure" : "MedicalCondition", name: s.title },
+        about,
       },
     ],
   };
+}
+
+const aboutService = (s: Service): About => ({ "@type": s.kind === "procedure" ? "MedicalProcedure" : "MedicalCondition", name: s.title });
+
+/** /services/<slug> */
+export function buildServiceJsonLd(s: Service) {
+  return buildPageJsonLd({
+    crumbs: [
+      { name: "Services", path: "/services" },
+      { name: s.title, path: `/services/${s.slug}` },
+    ],
+    name: `${s.title} in ${site.city}`,
+    description: s.short,
+    about: aboutService(s),
+  });
+}
+
+/** /surgeries, /endoscopy, /allergy-clinic: about = the services the page lists */
+export function buildHubJsonLd(hub: Hub) {
+  const slugs = [...hub.services, ...(hub.related?.services ?? [])];
+  return buildPageJsonLd({
+    crumbs: [
+      { name: "Services", path: "/services" },
+      { name: hub.title, path: `/${hub.slug}` },
+    ],
+    name: hub.metaTitle,
+    description: hub.description,
+    about: services.filter((s) => slugs.includes(s.slug)).map(aboutService),
+  });
+}
+
+/** /conditions: about = every condition listed */
+export function buildConditionsJsonLd() {
+  return buildPageJsonLd({
+    crumbs: [
+      { name: "Services", path: "/services" },
+      { name: pages.conditions.heading, path: "/conditions" },
+    ],
+    name: pages.conditions.title,
+    description: pages.conditions.description,
+    about: conditions.map((c) => ({ "@type": "MedicalCondition", name: c.name })),
+  });
 }

@@ -29,32 +29,54 @@ const fade = { duration: 0.2, ease };
  * Chips + cards. `active` comes from ?type=… (see ServicesFilterable); the Suspense fallback renders it with
  * "all" and no handler, so the prerendered HTML always lists every service.
  */
-export function ServicesGrid({ rows, help, filterLabel, active = "all", onSelect }: GridProps & { active?: ServiceFilterKey; onSelect?: (key: ServiceFilterKey) => void }) {
+type GridOptions = {
+  active?: ServiceFilterKey;
+  onSelect?: (key: ServiceFilterKey) => void;
+  /** hub pages: cards only, no chips */
+  showFilters?: boolean;
+  /** false on a second grid (one help card per page) */
+  showHelp?: boolean;
+  /** h3 under a page's h2s (hub pages); h2 on /services */
+  cardHeading?: "h2" | "h3";
+};
+
+export function ServicesGrid({
+  rows,
+  help,
+  filterLabel,
+  active = "all",
+  onSelect,
+  showFilters = true,
+  showHelp = true,
+  cardHeading: CardHeading = "h2",
+}: GridProps & GridOptions) {
   const visible = active === "all" ? rows : rows.filter((r) => r.filters.includes(active));
   const lg = (visible.length % 3 === 0 ? 3 : 3 - (visible.length % 3)) as 1 | 2 | 3;
   const md = (visible.length % 2 === 0 ? 2 : 1) as 1 | 2;
 
   return (
     <>
-      <div role="group" aria-label={filterLabel} className="mt-8 flex flex-wrap gap-2">
-        {serviceFilters.map((f) => {
-          const on = f.key === active;
-          return (
-            <button
-              key={f.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => onSelect?.(f.key)}
-              className={cn(
-                "h-10 cursor-pointer rounded-full px-5 text-[13px] font-medium transition-colors",
-                on ? "bg-primary text-white" : "border border-primary/15 bg-white text-primary hover:border-primary/40",
-              )}
-            >
-              {f.label}
-            </button>
-          );
-        })}
-      </div>
+      {showFilters && (
+        <div role="group" aria-label={filterLabel} className="mt-8 flex flex-wrap gap-2">
+          {serviceFilters.map((f) => {
+            const on = f.key === active;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onSelect?.(f.key)}
+                className={cn(
+                  "h-10 cursor-pointer rounded-full px-5 text-[13px] font-medium transition-colors",
+                  on ? "bg-primary text-white" : "border border-primary/15 bg-white text-primary hover:border-primary/40",
+                )}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="mt-12 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence initial={false} mode="popLayout">
@@ -81,7 +103,7 @@ export function ServicesGrid({ rows, help, filterLabel, active = "all", onSelect
                   <Fallback s={s} index={i} />
                 )}
               </div>
-              <h2 className="mt-6 font-heading text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-primary">
+              <CardHeading className="mt-6 font-heading text-[26px] leading-[1.15] font-medium tracking-[-0.01em] text-primary">
                 {/* stretched link: the whole card (image + title) opens the detail page */}
                 <Link
                   href={`/services/${s.slug}`}
@@ -89,7 +111,7 @@ export function ServicesGrid({ rows, help, filterLabel, active = "all", onSelect
                 >
                   {s.title}
                 </Link>
-              </h2>
+              </CardHeading>
               <p className="mt-2 flex-1 text-[15px] leading-[1.65] text-ink/80">{s.short}</p>
               {/* above the stretched link, so it keeps its own action */}
               <Link
@@ -108,16 +130,18 @@ export function ServicesGrid({ rows, help, filterLabel, active = "all", onSelect
           ))}
 
           {/* always last; spans the columns the last row leaves free */}
-          <motion.aside
-            key="help"
-            layout
-            transition={fade}
-            aria-labelledby="services-help-title"
-            className={cn("flex flex-col justify-center rounded-[28px] bg-primary p-8 lg:p-12", mdSpan[md], lgSpan[lg])}
-          >
-            {/* text + example chat side by side only when the card spans 2+ columns at lg */}
-            <ServicesHelpCard help={help} wide={lg >= 2} />
-          </motion.aside>
+          {showHelp && (
+            <motion.aside
+              key="help"
+              layout
+              transition={fade}
+              aria-labelledby="services-help-title"
+              className={cn("flex flex-col justify-center rounded-[28px] bg-primary p-8 lg:p-12", mdSpan[md], lgSpan[lg])}
+            >
+              {/* text + example chat side by side only when the card spans 2+ columns at lg */}
+              <ServicesHelpCard help={help} wide={lg >= 2} />
+            </motion.aside>
+          )}
         </AnimatePresence>
       </div>
     </>

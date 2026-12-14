@@ -264,6 +264,13 @@ export const pages = {
     description:
       "Ear diseases, hearing loss, sinus surgery, tonsils, adenoids, allergy, vertigo, snoring, nasal endoscopy, laryngoscopy and head & neck surgery by Dr. Biswajyoti Das, ENT specialist in Silchar.",
     filterLabel: "Filter services",
+    // row of links under the intro (also the order on the hub pages' breadcrumbs)
+    hubLinks: [
+      { label: "ENT Surgeries", href: "/surgeries" },
+      { label: "Diagnostic Endoscopy", href: "/endoscopy" },
+      { label: "Allergy Clinic", href: "/allergy-clinic" },
+      { label: "Conditions Treated", href: "/conditions" },
+    ],
     // "Not sure?" card that fills the last row of the grid
     help: {
       eyebrow: "Need help choosing?",
@@ -292,6 +299,14 @@ export const pages = {
         caption: "Example conversation",
       },
     },
+  },
+  conditions: {
+    title: "Conditions Treated", // → "Conditions Treated | Dr. Biswajyoti Das"
+    eyebrow: "What we treat",
+    heading: "Conditions Treated",
+    intro: "Ear, nose, throat and allergy problems the doctor sees, from A to Z. Tap a condition to read about it and book an appointment.",
+    description:
+      "Ear discharge, hearing loss, vertigo, sinusitis, nasal polyps, tonsillitis, hoarse voice, neck lumps and allergies treated by Dr. Biswajyoti Das, ENT specialist in Silchar.",
   },
   chamber: {
     title: "Chamber, Timings & Fee",
@@ -740,6 +755,115 @@ export const services: Service[] = [
     ],
     related: ["laryngoscopy", "tonsil-surgery", "nasal-endoscopy"],
   },
+];
+
+/**
+ * Hub pages (/surgeries, /endoscopy, /allergy-clinic): intro + the listed service cards (explicit slugs, in order).
+ * `related` adds a second, smaller grid; `covers` adds a sky-dot list. From the doctor's own page list.
+ * TODO (not shown on the page): the doctor to review the wording.
+ */
+export type HubKey = "surgeries" | "endoscopy" | "allergy-clinic";
+export type Hub = {
+  slug: HubKey;
+  eyebrow: string;
+  title: string;
+  metaTitle: string;
+  description: string;
+  intro: string[];
+  services: string[];
+  covers?: { title: string; items: string[] };
+  related?: { title: string; services: string[] };
+};
+
+export const hubs: Record<HubKey, Hub> = {
+  surgeries: {
+    slug: "surgeries",
+    eyebrow: "ENT surgeries",
+    title: "ENT Surgeries",
+    metaTitle: "ENT Surgery in Silchar",
+    description: "Sinus surgery, tonsil surgery and head & neck surgery by Dr. Biswajyoti Das, ENT surgeon in Silchar. Book a consultation.",
+    intro: [
+      "Most ear, nose and throat problems are treated with medicines first. Surgery is considered when a problem keeps coming back, does not settle with treatment or needs a closer look.",
+      "At your consultation the doctor examines you, explains whether surgery is right for you, what it involves and what to expect before and after.",
+    ],
+    services: ["sinus-surgery", "tonsil-surgery", "head-neck-tumour-surgery"],
+  },
+  endoscopy: {
+    slug: "endoscopy",
+    eyebrow: "Diagnostic endoscopy",
+    title: "Diagnostic Endoscopy",
+    metaTitle: "Nasal Endoscopy, Laryngoscopy & Otoendoscopy in Silchar",
+    description: "Nasal endoscopy, laryngoscopy and otoendoscopy: camera checks of the nose, throat and ear by Dr. Biswajyoti Das, ENT specialist in Silchar.",
+    intro: [
+      "An endoscope is a thin tube with a small camera and light at its tip. It lets the doctor see inside the nose, throat and ear far more clearly than a regular check, on a screen you can watch too.",
+      "These are short outpatient checks that help find the cause of a problem before any treatment is planned.",
+    ],
+    services: ["nasal-endoscopy", "laryngoscopy", "otoendoscopy"],
+  },
+  "allergy-clinic": {
+    slug: "allergy-clinic",
+    eyebrow: "Allergy clinic",
+    title: "Allergy Clinic",
+    metaTitle: "Allergy Clinic in Silchar",
+    description: "Allergy clinic in Silchar for sneezing, runny or blocked nose and dust or seasonal allergies. Triggers are traced, then treated. Dr. Biswajyoti Das.",
+    intro: [
+      "Dust, damp weather, house mites and seasonal pollen can all trigger allergies of the nose. They cause sneezing, a runny or blocked nose and itchy eyes, and often get worse in certain months.",
+      "The allergy clinic looks for what triggers your symptoms, then plans treatment and simple changes at home. Because allergy often goes with sinus trouble and a blocked nose, the nose is checked as a whole.",
+    ],
+    services: ["allergy"],
+    covers: {
+      title: "What the allergy clinic covers",
+      items: [
+        "Dust and house-mite allergy",
+        "Seasonal and pollen allergy",
+        "Allergic rhinitis (sneezing, runny or blocked nose)",
+        "Allergy-related sinus problems and nasal blockage",
+        "Allergy testing to find your triggers",
+      ],
+    },
+    related: { title: "Often linked to allergy", services: ["sinus-surgery", "nasal-endoscopy", "snoring"] },
+  },
+};
+
+/**
+ * /conditions: A–Z by group, each linking to its service page. Names come from wording already used in the service copy.
+ * TODO (not shown on the page): the doctor to glance at the list.
+ */
+export const conditionGroups = ["Ear", "Nose", "Throat & Neck", "Allergy"] as const;
+export type Condition = { name: string; group: (typeof conditionGroups)[number]; service: string };
+
+export const conditions: Condition[] = [
+  { name: "Ear discharge", group: "Ear", service: "ear-diseases" },
+  { name: "Ear infection", group: "Ear", service: "ear-diseases" },
+  { name: "Ear pain", group: "Ear", service: "ear-diseases" },
+  { name: "Ear wax", group: "Ear", service: "ear-diseases" },
+  { name: "Blocked ear", group: "Ear", service: "ear-diseases" },
+  { name: "Itchy or swollen ear canal", group: "Ear", service: "ear-diseases" },
+  { name: "Ringing in the ears (tinnitus)", group: "Ear", service: "ear-diseases" },
+  { name: "Hearing loss", group: "Ear", service: "hearing-loss" },
+  { name: "Perforated eardrum", group: "Ear", service: "otoendoscopy" },
+  { name: "Vertigo and dizziness", group: "Ear", service: "vertigo" },
+  { name: "Blocked nose", group: "Nose", service: "sinus-surgery" },
+  { name: "Deviated nasal septum", group: "Nose", service: "sinus-surgery" },
+  { name: "Nasal polyps", group: "Nose", service: "sinus-surgery" },
+  { name: "Sinusitis", group: "Nose", service: "sinus-surgery" },
+  { name: "Nosebleeds that keep coming back", group: "Nose", service: "nasal-endoscopy" },
+  { name: "Reduced sense of smell", group: "Nose", service: "nasal-endoscopy" },
+  { name: "Snoring", group: "Nose", service: "snoring" },
+  { name: "Mouth breathing in children", group: "Nose", service: "adenoids" },
+  { name: "Enlarged adenoids", group: "Throat & Neck", service: "adenoids" },
+  { name: "Tonsillitis", group: "Throat & Neck", service: "tonsil-surgery" },
+  { name: "Sore throat that keeps coming back", group: "Throat & Neck", service: "tonsil-surgery" },
+  { name: "Hoarse voice", group: "Throat & Neck", service: "laryngoscopy" },
+  { name: "Difficulty swallowing", group: "Throat & Neck", service: "laryngoscopy" },
+  { name: "Neck lump", group: "Throat & Neck", service: "head-neck-tumour-surgery" },
+  { name: "Mouth ulcer that does not heal", group: "Throat & Neck", service: "head-neck-tumour-surgery" },
+  { name: "Salivary gland swelling", group: "Throat & Neck", service: "head-neck-tumour-surgery" },
+  { name: "Allergic rhinitis", group: "Allergy", service: "allergy" },
+  { name: "Dust and mite allergy", group: "Allergy", service: "allergy" },
+  { name: "Seasonal (pollen) allergy", group: "Allergy", service: "allergy" },
+  { name: "Frequent sneezing", group: "Allergy", service: "allergy" },
+  { name: "Itchy nose and eyes", group: "Allergy", service: "allergy" },
 ];
 
 /**

@@ -38,6 +38,7 @@ export function Footer() {
   const menu = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
+    { label: "Conditions Treated", href: "/conditions" },
     { label: "About", href: "/about" },
     { label: "Chamber", href: "/chamber" },
     ...(reviewsState() === "hidden" ? [] : [{ label: "Reviews", href: "/reviews" }]),
