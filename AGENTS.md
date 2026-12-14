@@ -46,12 +46,15 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/about`: the About section with its statement as the `h1`
     - `/chamber`: the Chamber section (`h1`) + CTA
     - `/faq`: the FAQ section (`h1`) + CTA; FAQPage JSON-LD stays on `/` only
-    - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden"
+    - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden". It is "fallback" now (the Google Business Profile link is set), so the "Your feedback matters" band, nav link and page are live
     - `/blog`: upcoming articles from `upcomingPosts` in `data/site.ts`, each marked "Coming soon" (no article pages yet)
+    - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs redirect in `next.config.ts`
+    - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/site.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
+    - `/gallery` + `/gallery/[slug]`: "What the doctor sees" scope views (`data/scopeViews.ts`)
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
 16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
 
-Do not overbuild. No blog engine or article pages yet (only the `/blog` "Coming soon" list), no CMS, no admin panel, no login, no database, no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`), no dark mode, no i18n, no analytics unless asked.
+Do not overbuild. No blog engine or article pages yet (only the `/blog` "Coming soon" list), no CMS, no admin panel, no login, no database, no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
 
 ---
 
@@ -109,15 +112,15 @@ For UI tasks, also include:
   2. `/reference/design.png` (layout rhythm and anything DESIGN.md does not cover)
   3. `project-docs/DOCS.md` (section content)
 - If two sources conflict, DESIGN.md wins. Flag the conflict in the prompt file.
-- The reference is a **dental** site. Copy its layout, color blocking, type scale, pill buttons, badges and shapes. **Never copy its text**: all copy is ENT.
+- The reference is a **dental** site. Copy its layout, color blocking, type scale, pill buttons, badges and shapes, but **not its colors** (the site uses the navy + sky palette in DESIGN.md §2). **Never copy its text**: all copy is ENT.
 - The reference is desktop only. Match desktop closely and make mobile responsive in a sensible way (mobile first; test at 375 / 768 / 1280 / 1536).
-- Do not "improve" the design. Don't add colors, gradients, shadows, sharp-cornered images or medical blue. DESIGN.md §1 lists the do's and don'ts.
-- Colors come only from the `@theme` tokens in `app/globals.css` (`bg-rust`, `text-lime`, `bg-lavender` and so on). No raw hex values in components.
+- Do not "improve" the design. Don't add colors outside the tokens, gradients, shadows or sharp-cornered images. DESIGN.md §1 lists the do's and don'ts.
+- Colors come only from the `@theme` tokens in `app/globals.css` (`bg-primary`, `text-accent`, `bg-section`, `bg-soft` and so on). No raw hex values in components. The palette is navy (`primary`) + sky (`accent`) on white, as the doctor asked; the old rust/lime/lavender names are gone.
 - Spacing uses only the scale 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 144 px.
-- Use one lime accent word per heading at most.
+- Use one accent word per heading at most.
 - Contrast:
-  - Lime text only on rust or on the dark hero overlay. Never on white, cream or lilac.
-  - White text on lavender only at 24px and above.
+  - Sky (`accent`) text only on navy (`primary`). Never on white, `base`, `section` or `soft` (about 2.2:1, fails).
+  - No white text on `accent` or `section`. Text on the sky CTA band is navy.
 - Reuse existing components and shadcn primitives before you create new ones.
 
 ---
@@ -208,23 +211,24 @@ For UI tasks, also include:
 
   | # | Section | Band color |
   |---|---|---|
-  | 1 | Hero | photo |
-  | 2 | Intro | rust |
-  | 3 | Services | cream |
-  | 4 | About | lavender |
-  | 5 | Chamber | rust |
-  | 6 | Who We Help | lilac |
-  | 7 | Reviews | cream |
+  | 1 | Hero | illustration on `base` |
+  | 2 | Intro | `primary` (navy) |
+  | 3 | Services | `base` |
+  | 4 | About | `section` |
+  | 5 | Chamber | `primary` |
+  | 6 | Who We Help | `soft` |
+  | 7 | Reviews | `primary` |
   | 8 | FAQ | white |
-  | 9 | CTA + Footer | lime |
+  | 9 | CTA | `accent` (sky) |
+  | 10 | Footer | `primary` |
 
 - Services is an accordion:
   - Only one row is open at a time.
   - The first row is open by default.
   - Rows open on click or tap (no hover-open).
-  - The round lime "See All" button sits on the cream→lavender curve divider and reveals the rest of the list.
+  - The round sky "See All" button sits on the curve divider into the About band and reveals the rest of the list.
 - About is a single-doctor block (not a team carousel), followed by a highlights carousel with prev/next arrows. No autoplay.
-- The rotating badge says "ENT • ALLERGY • SILCHAR •", with an ear icon in the center and a 20s linear spin. It appears in the hero only (the client asked for no badges on images or maps; the chamber band uses a map card).
+- The rotating badge says "ENT • ALLERGY • SILCHAR •", with an ear icon in the center and a 20s linear spin. It appears once, as an outline badge in the Intro band (the client asked for no badges on images or maps; the chamber band uses a map card).
 - The booking CTA label is "Book on WhatsApp" when a WhatsApp number exists, and "Book Online" (Quickobook) until then.
 - The h1 is the hero headline only: "Clear Ears. Easy Breathing. Healthy Throat."
 - Name spelling is **Biswajyoti** (the repo folder name "bishwajyoti" is not the source).

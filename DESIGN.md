@@ -13,57 +13,65 @@ The design system for this site. Read it before you build or change any componen
 Do:
 - Very large headlines that are allowed to run off the edge
 - Round blob, arch and circle image masks
-- One lime accent word per heading
+- One accent word per heading
 - Pill-shaped buttons only
 
 Don't:
 - No gradients on backgrounds (the only exception is the dark overlay on the hero photo)
 - No drop shadows on cards; use flat color only
 - No sharp-cornered images
-- No stock "medical blue"
+- No colors outside the navy + sky tokens (no extra blues, no gradients)
 - No more than 2 band colors in a row that look alike
 
 ---
 
 ## 2. Color tokens
 
-```css
-:root {
-  --rust:      #8B3A16;  /* primary brand */
-  --rust-dark: #6E2C10;  /* hover on rust buttons */
-  --cream:     #FBF3DC;  /* light section bg */
-  --lime:      #E3EA55;  /* accent */
-  --lime-dark: #CDD43C;  /* hover on lime buttons */
-  --lavender:  #A9A0F0;  /* about band */
-  --lilac:     #E8CCF6;  /* who-we-help band */
-  --peach:     #F4A97C;  /* blob bg */
-  --butter:    #F6D77B;  /* blob bg */
-  --sky:       #C9D6FF;  /* blob bg (4th option) */
-  --ink:       #2A1408;  /* body text on light */
-  --white:     #FFFFFF;
-  --line:      rgb(139 58 22 / 0.3); /* dividers */
-}
-```
+The palette is **"Trust navy + sky"**, a clean white and navy-blue look the doctor asked for. It replaced the original rust/lime palette from the reference. Tokens live in `@theme inline` in `app/globals.css`, and that file is the source of truth. Never use raw hex values in components.
 
-Register them in the Tailwind v4 `@theme` block, so classes like `bg-rust`, `text-lime` and so on work.
+| Token | Hex | Use |
+|---|---|---|
+| `primary` | #13315C | brand navy: headings, buttons, dark bands (Intro, Chamber, Reviews, Footer) |
+| `primary-dark` | #0D2340 | hover on navy buttons |
+| `accent` | #4CB8E8 | sky: accent words and details **on navy**, the CTA band, the "See All" circle |
+| `accent-light` / `accent-dark` | #9ED8F5 / #2A9BD0 | accent hover states |
+| `base` | #F5F8FC | light page background (Hero, Services, pages) |
+| `section` | #DCE8F7 | About band |
+| `soft` | #EAF1FA | Who We Help band |
+| `tint-1` / `tint-2` / `tint-3` | #E6F4FB / #FFF4E0 / #EDE9FE | card and icon-fallback tints |
+| `ink` | #0D1B2E | body text on light backgrounds |
+
+**Reading older sections of this file:** some later sections still use the original token names. Map them like this:
+
+| Old name | Current token |
+|---|---|
+| rust | `primary` |
+| rust-dark | `primary-dark` |
+| lime | `accent` |
+| cream | `base` |
+| lavender | `section` |
+| lilac | `soft` |
+| peach / butter / sky blobs | `tint-*` |
 
 ### Section order
-| # | Section | Background | Heading color | Body color | Accent |
+| # | Section | Background | Heading | Body | Accent |
 |---|---|---|---|---|---|
-| 1 | Hero | ear illustration + cream overlay (left→right fade; `cream/85` on mobile) | rust | ink/80 | lime highlighter behind "Throat." + lime badge |
-| 2 | Intro statement | rust | white | white/80 | lime |
-| 3 | Services | cream | rust | ink | lime ✳ |
-| 4 | About doctor | lavender | ink (name: rust) | ink/80 | rust word + lime highlighter, lime marquee ribbon |
-| 5 | Chamber & timings | rust | white | white/80 | lime |
-| 6 | Who we help | lilac | rust | ink | — |
-| 7 | Reviews | cream | rust | ink | tag pills |
-| 8 | FAQ | white (clean break before the lime CTA) | ink (accent word rust + lime highlighter) | ink/75 | — |
-| 9 | CTA + Footer | lime | rust | rust | rust button |
+| 1 | Hero | ear illustration on `base` | primary | ink/80 | accent highlighter behind text |
+| 2 | Intro statement | primary | white | white/80 | accent word + rotating badge (outline) |
+| 3 | Services | base | primary | ink | accent ✳ |
+| 4 | About doctor | section | primary | ink/80 | accent highlighter, marquee ribbon |
+| 5 | Chamber & timings | primary | white | white/80 | accent (fee, today's hours) |
+| 6 | Who we help | soft | primary | ink | — |
+| 7 | Reviews | primary | white | white/80 | accent word |
+| 8 | FAQ | white | primary | ink/75 | — |
+| 9 | CTA | accent | primary | primary | navy button |
+| 10 | Footer | primary | white | white/60–80 | accent links |
 
-### Contrast rules (WCAG AA)
-- Lime text only on **rust**. Never put lime text on white, cream or lilac (the light hero uses lime only as a highlighter *behind* rust text).
-- Use white text on lavender only at 24px+ (large text). Small body text on lavender uses `--ink`.
-- Rust on cream, lime or lilac passes, so use it freely.
+### Contrast rules (WCAG AA, measured)
+- **Sky (`accent`) text only on navy (`primary`)**, at 5.75:1. Never use sky text on white, `base`, `section` or `soft`: it is 2.1–2.25:1 there and fails. On light backgrounds sky is used only as a highlighter or decoration *behind* or *beside* navy text.
+- **No white text on `accent` or `section`** (2.25:1 and 1.24:1). Text on the sky CTA band is navy (5.75:1).
+- Navy on `base`, `section`, `soft`, white or `accent` passes, so use it freely.
+- `accent-dark` on white is 3.14:1, so use it only for 24px+ text or icons.
 
 ---
 
