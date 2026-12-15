@@ -47,14 +47,15 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/chamber`: the Chamber section (`h1`) + CTA
     - `/faq`: the FAQ section (`h1`) + CTA; FAQPage JSON-LD stays on `/` only
     - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden". It is "fallback" now (the Google Business Profile link is set), so the "Your feedback matters" band, nav link and page are live
-    - `/blog`: upcoming articles from `upcomingPosts` in `data/site.ts`, each marked "Coming soon" (no article pages yet)
+    - `/blog`: published articles, then the planned topics from `upcomingPosts` in `data/site.ts` marked "Coming soon" (a topic disappears when an article with the same slug is published)
+    - `/blog/[slug]`: one page per article the doctor writes in the admin (`data/posts.ts`), with BlogPosting + BreadcrumbList JSON-LD
     - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs redirect in `next.config.ts`
     - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/site.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
     - `/gallery` + `/gallery/[slug]`: "What the doctor sees" scope views (`data/scopeViews.ts`)
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
 16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
 
-Do not overbuild. No blog engine or article pages yet (only the `/blog` "Coming soon" list), no admin panel, login or database in this repo (the CMS is a separate project, `../dr-biswajyoti-das-admin`, see §4 and §6), no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
+Do not overbuild. No blog comments, search, tags or feeds, no admin panel, login or database in this repo (the CMS is a separate project, `../dr-biswajyoti-das-admin`, see §4 and §6), no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/blog/[slug]`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
 
 ---
 
@@ -129,6 +130,7 @@ For UI tasks, also include:
 
 - **All content is read from `data/site.ts`**: doctor info, services, highlights, audiences, FAQs and every image path. Components never hard-code copy that belongs in data.
 - **Profile & chamber come from the CMS.** The doctor edits name, title, qualifications, experience, registration, languages, bio, phone, WhatsApp, booking link, fee, address, map links, weekly schedule, social links and portrait in the admin panel (`../dr-biswajyoti-das-admin`, stored in Sanity). `scripts/pull-content.ts` writes them to `data/generated/settings.json` before every build, and the top of `data/site.ts` adapts that snapshot into `site`, `about`, `chamber`, `quickFacts` and `footer.social`. Don't hand-edit those values in `site.ts` or the JSON: change them in the admin. An empty admin field becomes `"TODO"`. `site.days`, `site.hours` and the quick-fact hours are derived from `schedule`.
+- **Articles come from the CMS too.** The pull script writes published, doctor-approved articles to `data/generated/posts.json`; read them through `data/posts.ts`. The body is Portable Text with a fixed set of formats (`lib/content-schema.ts`), rendered by `components/ArticleBody.tsx`. Never write medical articles yourself, and never hand-edit the JSON. There may be zero articles: the build must still pass (`generateStaticParams` returns a placeholder).
 - Services, hubs, conditions, FAQs, reviews and gallery are still edited in `data/*.ts` until their CMS phases.
 - Reviews live in `data/reviews.ts`.
 - **Placeholders:** any value starting with `TODO` must render as a *visible* placeholder (the `todo` utility / `<Field>`). Never replace a TODO with an invented value.
@@ -249,9 +251,9 @@ components/
   ui/           shadcn primitives + Pill, RotatingBadge, IconButton
   shapes/       BlobMask, ArchFrame, CurveDivider
   icons/        Ear, Nose, Throat, Allergy
-data/           site.ts (all content + image paths) · reviews.ts · generated/settings.json (CMS snapshot, committed)
+data/           site.ts (all content + image paths) · reviews.ts · posts.ts (articles) · generated/settings.json + posts.json (CMS snapshots, committed)
 lib/            utils.ts (cn) · site-helpers.ts (links, isTodo) · motion.ts (fadeUp, stagger, wordReveal) · content-schema.ts (zod, build time only)
-scripts/        pull-content.ts (Sanity → data/generated/settings.json, runs as prebuild)
+scripts/        pull-content.ts (Sanity → data/generated/*.json, runs as prebuild)
 prompts/        approved implementation prompts
 reference/      design.png
 ```

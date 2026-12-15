@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { chamber, conditions, faq, footer, pages, quickFacts, quickFactsShort, services, site, type Hub, type Service } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
+import type { Post } from "@/data/posts";
 import { isTodo } from "@/lib/site-helpers";
 
 /**
@@ -70,22 +71,35 @@ const shareImage = (src: string) => ({ url: src, width: 1200, height: 630, type:
  * Metadata for a page other than home. A page that sets openGraph/twitter replaces the layout's
  * objects AND drops the file-convention share image, so both are set again here.
  */
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  article,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  /** replaces the site's share image (an article's cover) */
+  image?: { url: string; alt: string };
+  article?: { publishedTime: string; modifiedTime: string };
+}): Metadata {
   const full = `${title} | ${site.name}`;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, ...article, authors: [`${site.url}/about`] } : { type: "website" as const }),
       locale: "en_IN",
       siteName: site.name,
       url: path,
       title: full,
       description,
-      images: [shareImage("/opengraph-image.jpg")],
+      images: [image ?? shareImage("/opengraph-image.jpg")],
     },
-    twitter: { card: "summary_large_image", title: full, description, images: [shareImage("/twitter-image.jpg")] },
+    twitter: { card: "summary_large_image", title: full, description, images: [image ?? shareImage("/twitter-image.jpg")] },
   };
 }
 
@@ -192,21 +206,23 @@ export const jsonLdString = (data: object = buildJsonLd()) => JSON.stringify(dat
 type Crumb = { name: string; path: string };
 type About = { "@type": "MedicalCondition" | "MedicalProcedure"; name: string };
 
+const breadcrumbs = (crumbs: Crumb[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Home", path: "" }, ...crumbs].map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.name,
+    item: `${site.url}${c.path}`,
+  })),
+});
+
 /** BreadcrumbList (Home › …crumbs) + MedicalWebPage authored by the physician. Paths start with "/". */
 function buildPageJsonLd({ crumbs, name, description, about }: { crumbs: Crumb[]; name: string; description: string; about: About | About[] }) {
   const url = `${site.url}${crumbs[crumbs.length - 1].path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [{ name: "Home", path: "" }, ...crumbs].map((c, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: c.name,
-          item: `${site.url}${c.path}`,
-        })),
-      },
+      breadcrumbs(crumbs),
       {
         "@type": "MedicalWebPage",
         "@id": `${url}#webpage`,
@@ -249,6 +265,36 @@ export function buildHubJsonLd(hub: Hub) {
     description: hub.description,
     about: services.filter((s) => slugs.includes(s.slug)).map(aboutService),
   });
+}
+
+/** /blog/<slug>: written by the physician, who approves every article in the admin before it can be published */
+export function buildPostJsonLd(p: Post) {
+  const url = `${site.url}/blog/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbs([
+        { name: pages.blog.heading, path: "/blog" },
+        { name: p.title, path: `/blog/${p.slug}` },
+      ]),
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: p.title,
+        description: p.excerpt,
+        image: p.cover?.url ?? `${site.url}/opengraph-image.jpg`,
+        datePublished: p.publishedAt,
+        dateModified: p.contentUpdatedAt,
+        articleSection: p.topic,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": ids.website },
+        author: { "@type": "Person", "@id": `${site.url}/about#person`, name: site.name, jobTitle: site.title, url: `${site.url}/about` },
+        publisher: { "@id": ids.physician },
+      },
+    ],
+  };
 }
 
 /** /conditions: about = every condition listed */

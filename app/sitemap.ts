@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { reviewsState } from "@/data/reviews";
+import { posts } from "@/data/posts";
 import { scopeViews } from "@/data/scopeViews";
 import { services, site } from "@/data/site";
 
-// no lastModified: new Date() would break the prerender with cacheComponents on
+// no lastModified on fixed pages: new Date() would break the prerender with cacheComponents on.
+// Articles use their stored date.
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, changeFrequency: "monthly" | "yearly" = "monthly") => ({
     url: `${site.url}${path}`,
@@ -24,6 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/faq", 0.6),
     page("/gallery", 0.6),
     ...scopeViews.map((v) => page(`/gallery/${v.slug}`, 0.5)),
+    // /blog only lists "Coming soon" topics until the first article is published
+    ...(posts.length ? [page("/blog", 0.6)] : []),
+    ...posts.map((p) => ({ ...page(`/blog/${p.slug}`, 0.6), lastModified: p.contentUpdatedAt })),
     // /reviews is a 404 until there are real reviews
     ...(reviewsState() === "hidden" ? [] : [page("/reviews", 0.6)]),
     page("/privacy", 0.3, "yearly"),

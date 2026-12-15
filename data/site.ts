@@ -388,9 +388,17 @@ export const pages = {
     title: "ENT & Allergy Health Blog",
     eyebrow: "Health tips",
     heading: "Blog",
-    intro: "Simple, plain-language guides on ear, nose, throat and allergy care are on the way.",
-    description:
-      "Plain-language guides on ear, nose, throat and allergy care from Dr. Biswajyoti Das, ENT & Allergy Specialist in Silchar. New articles coming soon.",
+    intro: "Simple, plain-language guides on ear, nose, throat and allergy care.",
+    description: `Plain-language guides on ear, nose, throat and allergy care from ${site.name}, ${site.title} in ${site.city}.`,
+    // while there are no published articles
+    introEmpty: "Simple, plain-language guides on ear, nose, throat and allergy care are on the way.",
+    descriptionEmpty: `Plain-language guides on ear, nose, throat and allergy care from ${site.name}, ${site.title} in ${site.city}. New articles coming soon.`,
+    // article page
+    backLabel: "All articles",
+    updatedLabel: "Updated",
+    sourcesTitle: "Sources",
+    serviceLabel: "Read about",
+    moreTitle: "More articles",
     comingSoon: "Coming soon",
     askTitle: "Have a question you'd like answered?",
     askText: "Send it on WhatsApp. Common questions help decide what we write about next.",
@@ -933,7 +941,8 @@ export const conditions: Condition[] = [
 ];
 
 /**
- * Upcoming blog articles, listed on /blog as "Coming soon" (not clickable yet).
+ * Planned blog articles, listed on /blog as "Coming soon" until an article with the same slug is published
+ * in the admin panel (see data/posts.ts).
  * TODO (not shown on the page): the doctor should review these topics; titles promise no results or cures.
  */
 export type BlogTopic = "Ear" | "Nose" | "Throat" | "Allergy" | "Children";
