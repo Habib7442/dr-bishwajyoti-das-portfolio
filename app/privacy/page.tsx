@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { privacy, site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import { telHref, whatsappUrl } from "@/lib/site-helpers";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: privacy.title,
   description: `How ${site.name}'s website handles the details you enter in the booking form.`,
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const wa = whatsappUrl(site.whatsappMessage);

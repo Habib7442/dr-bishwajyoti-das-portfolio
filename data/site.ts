@@ -89,13 +89,13 @@ export const site = {
   // Canonical origin for metadata, og:image, JSON-LD, sitemap and robots (server-side only).
   // 1. NEXT_PUBLIC_SITE_URL: set it in Vercel once the custom domain is connected (e.g. https://example.com)
   // 2. VERCEL_PROJECT_PRODUCTION_URL: Vercel's own production domain, set automatically on every Vercel build
-  // 3. fallback for local builds: the current production address
+  // 3. fallback for local builds: the live domain
   // (A wrong origin here breaks link previews: og:image pointed at a domain that doesn't exist.)
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://dr-bishwajyoti-das-portfolio.vercel.app"),
+      : "https://www.biswajyotidasent.com"),
 
   name: settings.name,
   title: settings.title,
