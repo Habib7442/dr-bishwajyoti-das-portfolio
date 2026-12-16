@@ -153,3 +153,87 @@ export const contentPostSchema = z.object({
 
 export type ContentPost = z.output<typeof contentPostSchema>;
 export type ArticlePhoto = z.output<typeof photo>;
+
+/* ---------------- services, hub pages and conditions ---------------- */
+
+export const HUB_KEYS = ["surgeries", "endoscopy", "allergy-clinic"] as const;
+export const CONDITION_GROUPS = ["Ear", "Nose", "Throat & Neck", "Allergy"] as const;
+/** Old service addresses that next.config.ts redirects; a service can't use them again. Same list as in the admin. */
+const RETIRED_SLUGS = ["ear", "sinus", "throat", "endoscopy"];
+
+const lines = (count: number, max: number) => z.array(required(max)).min(1).max(count);
+/** Sanity document ids of services */
+const serviceRefs = (count: number) =>
+  z
+    .array(z.string())
+    .max(count)
+    .nullish()
+    .transform((v) => v ?? []);
+
+const serviceFields = {
+  slug: slug.refine((v) => !RETIRED_SLUGS.includes(v), "this web address is an old one that redirects"),
+  title: required(60),
+  /** footer "Treatments" column and booking button; "" = use the title */
+  shortTitle: text(20),
+  short: required(155),
+  /** shown when there is no photo */
+  icon: z.enum(["Ear", "Wind", "Flower2", "Mic", "RotateCw", "BedDouble", "ScanEye", "Stethoscope"]),
+  /** pre-selects the booking form's chip (booking.problems in data/site.ts) */
+  problem: z.enum(["Ear", "Nose", "Throat", "Allergy", "Other"]),
+  /** the /services chips the card appears under */
+  filters: z.array(z.enum(["ear", "nose", "throat", "allergy", "endoscopy", "surgery"])).min(1),
+  /** picks the detail-page wording and the JSON-LD type (MedicalCondition vs MedicalProcedure) */
+  kind: z.enum(["condition", "procedure"]),
+  intro: lines(4, 1000),
+  signs: lines(10, 200),
+  visit: lines(8, 300),
+};
+
+/** A visible service as stored in Sanity (`related` = document ids) */
+export const serviceDocSchema = z.object({
+  ...serviceFields,
+  _id: z.string(),
+  related: serviceRefs(3),
+  image: z.object({ asset: z.object({ _ref: assetRef }), alt: required(160) }).nullish(),
+});
+
+const hubFields = {
+  slug: z.enum(HUB_KEYS),
+  eyebrow: required(40),
+  title: required(60),
+  metaTitle: required(70),
+  description: required(160),
+  intro: lines(4, 1000),
+  covers: z.object({ title: required(80), items: lines(12, 200) }).nullish().transform((v) => v ?? null),
+};
+export const hubDocSchema = z.object({
+  ...hubFields,
+  services: serviceRefs(12),
+  related: z.object({ title: required(80), services: serviceRefs(6) }).nullish(),
+});
+
+const conditionFields = { name: required(60), group: z.enum(CONDITION_GROUPS) };
+export const conditionDocSchema = z.object({ ...conditionFields, service: z.string() });
+
+/** The committed snapshot. Links are service slugs, and only ever to services in this file. */
+export const contentCatalogSchema = z.object({
+  services: z
+    .array(
+      z.object({
+        ...serviceFields,
+        /** "" = no photo: the icon is shown */
+        image: z.union([z.literal(""), z.string().startsWith("https://cdn.sanity.io/images/")]),
+        imageAlt: z.string(),
+        related: z.array(slug),
+      }),
+    )
+    .min(1, "at least one service must be shown"),
+  hubs: z.array(
+    z.object({ ...hubFields, services: z.array(slug), related: z.object({ title: required(80), services: z.array(slug) }).nullable() }),
+  ),
+  conditions: z.array(z.object({ ...conditionFields, service: slug })),
+  /** hidden services that were on the website before: next.config.ts sends their address to /services */
+  hiddenSlugs: z.array(slug),
+});
+
+export type ContentCatalog = z.output<typeof contentCatalogSchema>;

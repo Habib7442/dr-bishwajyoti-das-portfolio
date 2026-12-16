@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { chamber, footer, directionsUrl, quickFacts, services, site, type SocialKey } from "@/data/site";
+import { chamber, footer, directionsUrl, quickFacts, site, type SocialKey } from "@/data/site";
+import { services, shortName } from "@/data/services";
 import { reviewsState } from "@/data/reviews";
 import { bookingHref, isExternal, isTodo, telHref, whatsappUrl } from "@/lib/site-helpers";
 import { WhatsApp } from "@/components/icons/WhatsApp";
@@ -107,7 +108,7 @@ export function Footer() {
               {treatments.map((s) => (
                 <li key={s.slug}>
                   <SectionLink href={`/services/${s.slug}`} className={link}>
-                    {s.shortTitle ?? s.title}
+                    {shortName(s)}
                   </SectionLink>
                 </li>
               ))}

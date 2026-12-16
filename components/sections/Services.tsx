@@ -1,13 +1,9 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { services, servicesIntro as intro, servicesVisible } from "@/data/site";
+import { services } from "@/data/services";
+import { servicesIntro as intro, servicesVisible } from "@/data/site";
 import { MegaTitle, ServicesList, type ServiceRow } from "./ServicesMotion";
 
-/** Local /public file present at build time? (icon fallback otherwise) */
-const publicFileExists = (src: string) => src.startsWith("/") && existsSync(join(process.cwd(), "public", src));
-
-/** Services with `hasImage` resolved at build time (shared with /services) */
-export const serviceRows = (): ServiceRow[] => services.map((s) => ({ ...s, hasImage: publicFileExists(s.image) }));
+/** Services for the lists; without a photo the icon is shown (shared with /services) */
+export const serviceRows = (): ServiceRow[] => services.map((s) => ({ ...s, hasImage: s.image !== "" }));
 
 export function Services() {
   const rows = serviceRows();

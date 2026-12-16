@@ -1,17 +1,21 @@
 import type { NextConfig } from "next";
+import catalog from "./data/generated/catalog.json";
 
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
-  // old service URLs (before the split into the doctor's 11 services)
+  // old service URLs (before the split into the doctor's 11 services). A service can't use these addresses again:
+  // see RETIRED_SLUGS in lib/content-schema.ts and in the admin's lib/catalog-schema.ts
   redirects() {
     return [
       { source: "/services/ear", destination: "/services/ear-diseases", permanent: true },
       { source: "/services/sinus", destination: "/services/sinus-surgery", permanent: true },
       { source: "/services/throat", destination: "/services/tonsil-surgery", permanent: true },
       { source: "/services/endoscopy", destination: "/services?type=endoscopy", permanent: true },
+      // services hidden in the admin; temporary, because they can be shown again
+      ...catalog.hiddenSlugs.map((slug) => ({ source: `/services/${slug}`, destination: "/services", permanent: false })),
     ];
   },
   partialPrefetching: true,

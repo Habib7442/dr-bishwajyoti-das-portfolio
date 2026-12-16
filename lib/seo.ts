@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
-import { chamber, conditions, faq, footer, pages, quickFacts, quickFactsShort, services, site, type Hub, type Service } from "@/data/site";
+import { conditions, services, type Hub, type Service } from "@/data/services";
+import { chamber, faq, footer, pages, quickFacts, quickFactsShort, site } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import type { Post } from "@/data/posts";
 import { isTodo } from "@/lib/site-helpers";

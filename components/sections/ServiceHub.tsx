@@ -3,19 +3,25 @@ import { ArrowRight } from "lucide-react";
 import { Cta } from "@/components/sections/Cta";
 import { serviceRows } from "@/components/sections/Services";
 import { ServicesGrid } from "@/components/sections/ServicesExplorer";
-import { hubs, pages, type HubKey } from "@/data/site";
+import { hubs, type HubKey } from "@/data/services";
+import { pages } from "@/data/site";
 import { buildHubJsonLd, jsonLdString } from "@/lib/seo";
 import { buildServicesHelp } from "@/lib/services-help";
 
 const pill =
-  "inline-flex h-11 items-center gap-2 rounded-full border border-primary/20 px-6 text-[13px] font-medium text-primary transition-colors hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none";
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/20 px-6 py-2 text-[13px] font-medium text-primary transition-colors hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none";
+
+const hubLinks = [
+  ...Object.values(hubs).map((h) => ({ label: h.title, href: `/${h.slug}` })),
+  { label: pages.conditions.heading, href: "/conditions" },
+];
 
 /** Row of links to the hub pages (/services header); the current page is marked, not linked */
 export function HubLinks({ current }: { current?: string }) {
   return (
     <nav aria-label="Service categories" className="mt-8">
       <ul className="flex flex-wrap gap-3">
-        {pages.services.hubLinks.map((l) => (
+        {hubLinks.map((l) => (
           <li key={l.href}>
             {l.href === current ? (
               <span aria-current="page" className={`${pill} bg-primary text-white hover:bg-primary`}>
@@ -46,8 +52,8 @@ export function PageHeader({ id, eyebrow, title, intro }: { id: string; eyebrow:
         {title}
       </h1>
       <div className="mt-6 max-w-[60ch]">
-        {intro.map((p) => (
-          <p key={p} className="mt-4 text-[15px] leading-[1.65] text-ink/75 first:mt-0">
+        {intro.map((p, i) => (
+          <p key={i} className="mt-4 text-[15px] leading-[1.65] text-ink/75 first:mt-0">
             {p}
           </p>
         ))}
@@ -78,8 +84,8 @@ export function ServiceHub({ hub: key }: { hub: HubKey }) {
                 {hub.covers.title}
               </h2>
               <ul className="mt-8 grid gap-3 md:grid-cols-2">
-                {hub.covers.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-[1.65] text-ink/80">
+                {hub.covers.items.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-[15px] leading-[1.65] text-ink/80">
                     <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
                     {item}
                   </li>

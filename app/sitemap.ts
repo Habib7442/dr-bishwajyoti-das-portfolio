@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { reviewsState } from "@/data/reviews";
 import { posts } from "@/data/posts";
 import { scopeViews } from "@/data/scopeViews";
-import { services, site } from "@/data/site";
+import { services } from "@/data/services";
+import { site } from "@/data/site";
 
 // no lastModified on fixed pages: new Date() would break the prerender with cacheComponents on.
 // Articles use their stored date.

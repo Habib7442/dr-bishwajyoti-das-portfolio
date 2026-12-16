@@ -7,7 +7,7 @@ import { serviceRows } from "@/components/sections/Services";
 import { Fallback } from "@/components/sections/ServicesMotion";
 import { ScopeViewPoster } from "@/components/ScopeViewPoster";
 import { scopeViewsFor } from "@/data/scopeViews";
-import { services } from "@/data/site";
+import { services, shortName } from "@/data/services";
 import { buildServiceJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 import { bookingPageHref } from "@/lib/scroll-to-booking";
 
@@ -57,9 +57,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <p className="mt-6 max-w-[46ch] text-base leading-[1.7] text-ink/80">{s.short}</p>
               <Link
                 href={bookingPageHref(s.problem)}
-                className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-[13px] font-medium text-white transition duration-200 ease-out hover:-translate-y-px hover:bg-primary-dark motion-reduce:hover:translate-y-0"
+                className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-2 text-[13px] font-medium text-white transition duration-200 ease-out hover:-translate-y-px hover:bg-primary-dark motion-reduce:hover:translate-y-0"
               >
-                Book for {s.shortTitle ?? s.title}
+                Book for {shortName(s)}
               </Link>
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] lg:col-span-6">
@@ -71,8 +71,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </div>
           </div>
           <section aria-label={`About ${s.title}`} className="mt-24 max-w-[65ch]">
-            {s.intro.map((para) => (
-              <p key={para} className="mt-4 text-base leading-[1.7] text-ink/80 first:mt-0">
+            {s.intro.map((para, i) => (
+              <p key={i} className="mt-4 text-base leading-[1.7] text-ink/80 first:mt-0">
                 {para}
               </p>
             ))}
@@ -84,8 +84,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 {signsTitle}
               </h2>
               <ul className="mt-8 flex flex-col gap-3">
-                {s.signs.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-[1.65] text-ink/80">
+                {s.signs.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-[15px] leading-[1.65] text-ink/80">
                     <span aria-hidden className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
                     {item}
                   </li>
@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </h2>
               <ol className="mt-8 flex flex-col gap-4">
                 {s.visit.map((step, i) => (
-                  <li key={step} className="flex items-start gap-4 text-[15px] leading-[1.65] text-ink/80">
+                  <li key={i} className="flex items-start gap-4 text-[15px] leading-[1.65] text-ink/80">
                     <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-[13px] font-medium text-white">
                       {i + 1}
                     </span>
@@ -125,7 +125,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <li key={r.slug}>
                     <Link
                       href={`/services/${r.slug}`}
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/20 px-6 text-[13px] font-medium text-primary transition-colors hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/20 px-6 py-2 text-[13px] font-medium text-primary transition-colors hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >
                       {r.title}
                       <ArrowRight aria-hidden className="size-4" strokeWidth={1.5} />

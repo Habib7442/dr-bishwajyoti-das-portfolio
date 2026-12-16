@@ -4,7 +4,7 @@
  */
 
 import type { ContentPost } from "@/lib/content-schema";
-import { services } from "./site";
+import { services } from "./services";
 import snapshot from "./generated/posts.json";
 
 export type Post = ContentPost;

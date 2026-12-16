@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Cta } from "@/components/sections/Cta";
 import { ScopeViewPoster } from "@/components/ScopeViewPoster";
 import { scopeViews } from "@/data/scopeViews";
-import { pages, services } from "@/data/site";
+import { services } from "@/data/services";
+import { pages } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 const page = pages.gallery;
@@ -50,7 +51,7 @@ export default async function GalleryItemPage({ params }: PageProps<"/gallery/[s
                   <li key={s.slug}>
                     <Link
                       href={`/services/${s.slug}`}
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/20 px-6 text-[13px] font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/20 px-6 py-2 text-[13px] font-medium text-primary transition-colors hover:bg-primary hover:text-white"
                     >
                       {s.title}
                       <ArrowRight aria-hidden className="size-4" strokeWidth={1.5} />

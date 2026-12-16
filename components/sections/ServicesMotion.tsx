@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { ArrowRight, BedDouble, Ear, Flower2, Mic, Plus, RotateCw, ScanEye, Stethoscope, Wind, type LucideIcon } from "lucide-react";
-import type { Service, ServiceIcon } from "@/data/site";
+import type { Service, ServiceIcon } from "@/data/services";
 import { ease } from "@/lib/motion";
 import { useReveal } from "@/lib/use-reveal";
 import { cn } from "@/lib/utils";
@@ -82,7 +82,7 @@ function Row({ s, index, animateOpen }: { s: ServiceRow; index: number; animateO
         variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, ease, delay: index * 0.06 } } }}
       />
       <AccordionPrimitive.Header className="m-0">
-        <AccordionPrimitive.Trigger className="group/trigger flex h-[88px] w-full cursor-pointer items-center justify-between gap-6 rounded-sm text-left focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none md:h-[104px]">
+        <AccordionPrimitive.Trigger className="group/trigger flex min-h-[88px] w-full cursor-pointer items-center justify-between gap-6 rounded-sm py-2 text-left focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none md:min-h-[104px]">
           <span className="font-heading text-[clamp(1.6rem,3.4vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.02em] text-primary transition-transform duration-300 ease-out md:group-hover/trigger:translate-x-2 motion-reduce:md:group-hover/trigger:translate-x-0">
             {s.title}
           </span>

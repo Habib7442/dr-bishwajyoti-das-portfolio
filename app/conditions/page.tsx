@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Cta } from "@/components/sections/Cta";
 import { HubLinks, PageHeader } from "@/components/sections/ServiceHub";
-import { conditionGroups, conditions, pages } from "@/data/site";
+import { conditionGroups, conditions } from "@/data/services";
+import { pages } from "@/data/site";
 import { buildConditionsJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 
 const page = pages.conditions;

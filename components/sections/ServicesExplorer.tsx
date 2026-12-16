@@ -139,7 +139,7 @@ export function ServicesGrid({
               className={cn("flex flex-col justify-center rounded-[28px] bg-primary p-8 lg:p-12", mdSpan[md], lgSpan[lg])}
             >
               {/* text + example chat side by side only when the card spans 2+ columns at lg */}
-              <ServicesHelpCard help={help} wide={lg >= 2} />
+              <ServicesHelpCard help={help} wide={lg >= 2} wideMd={md === 2} />
             </motion.aside>
           )}
         </AnimatePresence>

@@ -32,9 +32,10 @@ const TYPING = 0.6; // s of "typing…" before the clinic's reply
 
 /**
  * Navy "Not sure what you need?" card at the end of the /services grid.
- * `wide` (the card spans 2+ columns at lg): text left, example chat right. Otherwise everything stacks.
+ * `wide` (the card spans 2+ columns at lg): text left, example chat right. `wideMd`: the same question at md.
+ * In a single column next to service cards the chat is left out: it would stretch that row far past the cards.
  */
-export function ServicesHelpCard({ help, wide }: { help: ServicesHelp; wide: boolean }) {
+export function ServicesHelpCard({ help, wide, wideMd }: { help: ServicesHelp; wide: boolean; wideMd: boolean }) {
   return (
     <div className={cn("grid grid-cols-1 gap-10", wide && "lg:grid-cols-2 lg:items-center")}>
       <div>
@@ -85,7 +86,7 @@ export function ServicesHelpCard({ help, wide }: { help: ServicesHelp; wide: boo
       </div>
 
       {/* example chat: decorative, so hidden below sm (too long on small phones) */}
-      <div className={cn("hidden sm:block", wide ? "lg:ml-auto" : "")}>
+      <div className={cn("hidden sm:block", !wideMd && "md:hidden", wide ? "lg:ml-auto lg:block" : "lg:hidden")}>
         <ChatPreview chat={help.chat} inputHref={help.whatsappHref} />
       </div>
     </div>

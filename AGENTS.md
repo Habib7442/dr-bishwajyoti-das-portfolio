@@ -49,8 +49,8 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden". It is "fallback" now (the Google Business Profile link is set), so the "Your feedback matters" band, nav link and page are live
     - `/blog`: published articles. With none, only the intro and the "Ask on WhatsApp" band (the "Coming soon" topic cards were removed at the client's request)
     - `/blog/[slug]`: one page per article the doctor writes in the admin (`data/posts.ts`), with BlogPosting + BreadcrumbList JSON-LD
-    - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs redirect in `next.config.ts`
-    - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/site.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
+    - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs, and services hidden in the admin, redirect in `next.config.ts`
+    - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/services.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
     - `/gallery` + `/gallery/[slug]`: "What the doctor sees" scope views (`data/scopeViews.ts`)
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
 16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
@@ -128,10 +128,11 @@ For UI tasks, also include:
 
 ## 4. Content rules
 
-- **All content is read from `data/site.ts`**: doctor info, services, highlights, audiences, FAQs and every image path. Components never hard-code copy that belongs in data.
+- **All content is read from `data/*.ts`**, mostly `data/site.ts`: doctor info, highlights, audiences, FAQs and image paths. Services, hub pages and conditions are in `data/services.ts`, articles in `data/posts.ts`. Components never hard-code copy that belongs in data.
 - **Profile & chamber come from the CMS.** The doctor edits name, title, qualifications, experience, registration, languages, bio, phone, WhatsApp, booking link, fee, address, map links, weekly schedule, social links and portrait in the admin panel (`../dr-biswajyoti-das-admin`, stored in Sanity). `scripts/pull-content.ts` writes them to `data/generated/settings.json` before every build, and the top of `data/site.ts` adapts that snapshot into `site`, `about`, `chamber`, `quickFacts` and `footer.social`. Don't hand-edit those values in `site.ts` or the JSON: change them in the admin. An empty admin field becomes `"TODO"`. `site.days`, `site.hours` and the quick-fact hours are derived from `schedule`.
 - **Articles come from the CMS too.** The pull script writes published, doctor-approved articles to `data/generated/posts.json`; read them through `data/posts.ts`. The body is Portable Text with a fixed set of formats (`lib/content-schema.ts`), rendered by `components/ArticleBody.tsx`. Never write medical articles yourself, and never hand-edit the JSON. There may be zero articles: the build must still pass (`generateStaticParams` returns a placeholder).
-- Services, hubs, conditions, FAQs, reviews and gallery are still edited in `data/*.ts` until their CMS phases.
+- **Services, hub pages and conditions come from the CMS too.** The pull script writes the visible ones to `data/generated/catalog.json`; read them through `data/services.ts` (in `"use client"` files import only its types, so the text stays out of the browser bundle). Links to hidden services are removed by the pull script. Never hand-edit the JSON.
+- FAQs, reviews and gallery are still edited in `data/*.ts` until their CMS phase.
 - Reviews live in `data/reviews.ts`.
 - **Placeholders:** any value starting with `TODO` must render as a *visible* placeholder (the `todo` utility / `<Field>`). Never replace a TODO with an invented value.
 - **Never invent facts about the doctor.** This covers qualifications, years of experience, registration number, memberships, awards, phone numbers, success rates and patient counts. If something is unknown, leave it as TODO.
@@ -251,7 +252,7 @@ components/
   ui/           shadcn primitives + Pill, RotatingBadge, IconButton
   shapes/       BlobMask, ArchFrame, CurveDivider
   icons/        Ear, Nose, Throat, Allergy
-data/           site.ts (all content + image paths) · reviews.ts · posts.ts (articles) · generated/settings.json + posts.json (CMS snapshots, committed)
+data/           site.ts (all content + image paths) · reviews.ts · posts.ts (articles) · services.ts (services, hub pages, conditions) · generated/settings.json + posts.json + catalog.json (CMS snapshots, committed)
 lib/            utils.ts (cn) · site-helpers.ts (links, isTodo) · motion.ts (fadeUp, stagger, wordReveal) · content-schema.ts (zod, build time only)
 scripts/        pull-content.ts (Sanity → data/generated/*.json, runs as prebuild)
 prompts/        approved implementation prompts
@@ -268,7 +269,7 @@ reference/      design.png
   - `Physician` + `MedicalClinic`
   - address, `openingHoursSpecification` (Mon–Sat 14:30–21:00), `priceRange`, `telephone` (only if not TODO), `sameAs` → the Quickobook URL
   - `FAQPage` built from `faqs`
-- Generate all JSON-LD from `data/site.ts`, never hand-copied. Escape `<` as `<` (see the Next JSON-LD guide).
+- Generate all JSON-LD from `data/*.ts`, never hand-copied. Escape `<` as `<` (see the Next JSON-LD guide).
 - Never put TODO values or invented data into structured data. Omit the field instead.
 - Use `metadataBase` from `site.url`, plus canonical URL, Open Graph and Twitter card.
 - One `h1`. Section titles are `h2`, card titles `h3`/`h4`.
@@ -344,7 +345,7 @@ Before calling SEO work done, check that the JSON-LD validates (Google Rich Resu
 
 - Keep it small. It's a one-page static site.
 - DESIGN.md and the reference decide the look, not you.
-- All content goes in `data/site.ts`. TODO stays TODO.
+- All content goes in `data/*.ts` or the admin (§4). TODO stays TODO.
 - Never invent doctor facts, reviews, or medical claims.
 - Read the local Next docs before you use a Next API.
 - Server components by default; client only where needed.
