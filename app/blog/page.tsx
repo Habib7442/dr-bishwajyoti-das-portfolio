@@ -1,18 +1,18 @@
-import { ArticleCard, ComingSoonCard } from "@/components/ArticleCard";
+import { ArticleCard } from "@/components/ArticleCard";
 import { Cta } from "@/components/sections/Cta";
 import { WhatsApp } from "@/components/icons/WhatsApp";
-import { comingSoon, posts } from "@/data/posts";
+import { posts } from "@/data/posts";
 import { pages, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site-helpers";
 
 const page = pages.blog;
 
-export const metadata = pageMetadata({ title: page.title, description: posts.length ? page.description : page.descriptionEmpty, path: "/blog" });
+export const metadata = pageMetadata({ title: page.title, description: page.description, path: "/blog" });
 
 const grid = "mt-12 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3";
 
-/** /blog: published articles (from the admin panel), then the planned topics marked "Coming soon" */
+/** /blog: published articles (from the admin panel) */
 export default function BlogPage() {
   const ask = whatsappUrl(page.askMessage) ?? site.onlineBooking;
 
@@ -34,22 +34,6 @@ export default function BlogPage() {
               {posts.map((p) => (
                 <li key={p.slug}>
                   <ArticleCard post={p} />
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {/* planned topics; the heading is only needed once there are real articles above */}
-          {posts.length > 0 && comingSoon.length > 0 && (
-            <h2 className="mt-24 font-heading text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.15] font-medium tracking-[-0.01em] text-primary">
-              {page.comingSoon}
-            </h2>
-          )}
-          {comingSoon.length > 0 && (
-            <ul className={posts.length > 0 ? "mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" : grid}>
-              {comingSoon.map((p) => (
-                <li key={p.slug}>
-                  <ComingSoonCard post={p} headingAs={posts.length > 0 ? "h3" : "h2"} />
                 </li>
               ))}
             </ul>

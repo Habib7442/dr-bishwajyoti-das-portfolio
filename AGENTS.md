@@ -47,7 +47,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/chamber`: the Chamber section (`h1`) + CTA
     - `/faq`: the FAQ section (`h1`) + CTA; FAQPage JSON-LD stays on `/` only
     - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden". It is "fallback" now (the Google Business Profile link is set), so the "Your feedback matters" band, nav link and page are live
-    - `/blog`: published articles, then the planned topics from `upcomingPosts` in `data/site.ts` marked "Coming soon" (a topic disappears when an article with the same slug is published)
+    - `/blog`: published articles. With none, only the intro and the "Ask on WhatsApp" band (the "Coming soon" topic cards were removed at the client's request)
     - `/blog/[slug]`: one page per article the doctor writes in the admin (`data/posts.ts`), with BlogPosting + BreadcrumbList JSON-LD
     - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs redirect in `next.config.ts`
     - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/site.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)

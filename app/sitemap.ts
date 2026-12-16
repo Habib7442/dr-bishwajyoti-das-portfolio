@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/faq", 0.6),
     page("/gallery", 0.6),
     ...scopeViews.map((v) => page(`/gallery/${v.slug}`, 0.5)),
-    // /blog only lists "Coming soon" topics until the first article is published
+    // /blog has no articles to list until the first one is published
     ...(posts.length ? [page("/blog", 0.6)] : []),
     ...posts.map((p) => ({ ...page(`/blog/${p.slug}`, 0.6), lastModified: p.contentUpdatedAt })),
     // /reviews is a 404 until there are real reviews

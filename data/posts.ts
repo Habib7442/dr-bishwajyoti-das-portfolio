@@ -4,16 +4,13 @@
  */
 
 import type { ContentPost } from "@/lib/content-schema";
-import { services, upcomingPosts } from "./site";
+import { services } from "./site";
 import snapshot from "./generated/posts.json";
 
 export type Post = ContentPost;
 
 // checked by scripts/pull-content.ts; "unknown" because the JSON's inferred type changes with its content
 export const posts = snapshot as unknown as Post[];
-
-/** Planned topics that have no published article with the same web address yet */
-export const comingSoon = upcomingPosts.filter((u) => !posts.some((p) => p.slug === u.slug));
 
 export const postService = (post: Post) => services.find((s) => s.slug === post.service);
 

@@ -392,14 +392,12 @@ export const pages = {
     description: `Plain-language guides on ear, nose, throat and allergy care from ${site.name}, ${site.title} in ${site.city}.`,
     // while there are no published articles
     introEmpty: "Simple, plain-language guides on ear, nose, throat and allergy care are on the way.",
-    descriptionEmpty: `Plain-language guides on ear, nose, throat and allergy care from ${site.name}, ${site.title} in ${site.city}. New articles coming soon.`,
     // article page
     backLabel: "All articles",
     updatedLabel: "Updated",
     sourcesTitle: "Sources",
     serviceLabel: "Read about",
     moreTitle: "More articles",
-    comingSoon: "Coming soon",
     askTitle: "Have a question you'd like answered?",
     askText: "Send it on WhatsApp. Common questions help decide what we write about next.",
     askLabel: "Ask on WhatsApp",
@@ -938,51 +936,6 @@ export const conditions: Condition[] = [
   { name: "Seasonal (pollen) allergy", group: "Allergy", service: "allergy" },
   { name: "Frequent sneezing", group: "Allergy", service: "allergy" },
   { name: "Itchy nose and eyes", group: "Allergy", service: "allergy" },
-];
-
-/**
- * Planned blog articles, listed on /blog as "Coming soon" until an article with the same slug is published
- * in the admin panel (see data/posts.ts).
- * TODO (not shown on the page): the doctor should review these topics; titles promise no results or cures.
- */
-export type BlogTopic = "Ear" | "Nose" | "Throat" | "Allergy" | "Children";
-export const upcomingPosts: { slug: string; topic: BlogTopic; title: string; excerpt: string }[] = [
-  {
-    slug: "blocked-ears",
-    topic: "Ear",
-    title: "Blocked ears: common causes and when to see an ENT doctor",
-    excerpt: "Wax, colds, water and pressure changes can all make an ear feel blocked. What each one feels like, and when a check-up helps.",
-  },
-  {
-    slug: "sinusitis-or-cold",
-    topic: "Nose",
-    title: "Sinusitis or a common cold? How to tell the difference",
-    excerpt: "Both cause a blocked, runny nose. How long it lasts and where you feel the pressure are often the clues.",
-  },
-  {
-    slug: "snoring-in-children",
-    topic: "Children",
-    title: "Snoring in children: why it's worth a check-up",
-    excerpt: "Regular snoring or mouth breathing in children can be linked to tonsils or adenoids. What parents can look out for at night.",
-  },
-  {
-    slug: "dust-allergy",
-    topic: "Allergy",
-    title: "Dust and seasonal allergies: understanding your triggers",
-    excerpt: "Sneezing every morning or every season? How allergy triggers are found, and why knowing them makes treatment easier.",
-  },
-  {
-    slug: "tonsillitis",
-    topic: "Throat",
-    title: "Tonsillitis in children and adults: what to expect at your visit",
-    excerpt: "What the doctor checks during a sore-throat visit, and the questions it helps to have answers ready for.",
-  },
-  {
-    slug: "hearing-loss-older-adults",
-    topic: "Ear",
-    title: "Hearing changes in older adults: signs families often miss",
-    excerpt: "Turning the TV up or asking people to repeat themselves can be early signs. How a hearing check works.",
-  },
 ];
 
 /** Rows shown before "See All" */
