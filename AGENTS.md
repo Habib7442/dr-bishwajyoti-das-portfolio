@@ -51,7 +51,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/blog/[slug]`: one page per article the doctor writes in the admin (`data/posts.ts`), with BlogPosting + BreadcrumbList JSON-LD
     - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs, and services hidden in the admin, redirect in `next.config.ts`
     - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/services.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
-    - `/gallery` + `/gallery/[slug]`: "What the doctor sees" scope views (`data/scopeViews.ts`)
+    - `/gallery` + `/gallery/[slug]`: "What the doctor sees" photos from the admin (`data/scopeViews.ts`); a hidden photo redirects to `/gallery` in `next.config.ts`
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
 16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
 
@@ -128,17 +128,16 @@ For UI tasks, also include:
 
 ## 4. Content rules
 
-- **All content is read from `data/*.ts`**, mostly `data/site.ts`: doctor info, highlights, audiences, FAQs and image paths. Services, hub pages and conditions are in `data/services.ts`, articles in `data/posts.ts`. Components never hard-code copy that belongs in data.
+- **All content is read from `data/*.ts`**, mostly `data/site.ts`: doctor info, highlights, audiences and image paths. Services, hub pages and conditions are in `data/services.ts`, articles in `data/posts.ts`, questions in `data/faqs.ts`, reviews in `data/reviews.ts`, gallery photos in `data/scopeViews.ts`. Components never hard-code copy that belongs in data.
 - **Profile & chamber come from the CMS.** The doctor edits name, title, qualifications, experience, registration, languages, bio, phone, WhatsApp, booking link, fee, address, map links, weekly schedule, social links and portrait in the admin panel (`../dr-biswajyoti-das-admin`, stored in Sanity). `scripts/pull-content.ts` writes them to `data/generated/settings.json` before every build, and the top of `data/site.ts` adapts that snapshot into `site`, `about`, `chamber`, `quickFacts` and `footer.social`. Don't hand-edit those values in `site.ts` or the JSON: change them in the admin. An empty admin field becomes `"TODO"`. `site.days`, `site.hours` and the quick-fact hours are derived from `schedule`.
 - **Articles come from the CMS too.** The pull script writes published, doctor-approved articles to `data/generated/posts.json`; read them through `data/posts.ts`. The body is Portable Text with a fixed set of formats (`lib/content-schema.ts`), rendered by `components/ArticleBody.tsx`. Never write medical articles yourself, and never hand-edit the JSON. There may be zero articles: the build must still pass (`generateStaticParams` returns a placeholder).
 - **Services, hub pages and conditions come from the CMS too.** The pull script writes the visible ones to `data/generated/catalog.json`; read them through `data/services.ts` (in `"use client"` files import only its types, so the text stays out of the browser bundle). Links to hidden services are removed by the pull script. Never hand-edit the JSON.
-- FAQs, reviews and gallery are still edited in `data/*.ts` until their CMS phase.
-- Reviews live in `data/reviews.ts`.
+- **FAQs, reviews and gallery photos come from the CMS too.** The pull script writes the shown ones to `data/generated/extras.json`. Never hand-edit the JSON. The answers about timings, fee and address (`AUTO_FAQS`) are built from the profile in `data/faqs.ts`. At least one question and one photo must be shown, or the pull stops.
 - **Placeholders:** any value starting with `TODO` must render as a *visible* placeholder (the `todo` utility / `<Field>`). Never replace a TODO with an invented value.
 - **Never invent facts about the doctor.** This covers qualifications, years of experience, registration number, memberships, awards, phone numbers, success rates and patient counts. If something is unknown, leave it as TODO.
 - **Never invent reviews or testimonials.**
-  - Reviews must be real, copied from Google or Justdial, with permission.
-  - With fewer than 2 real reviews and no review/listing URLs in `reviewSummary`, the Reviews section and its nav link stay hidden. With URLs only, a "Your feedback matters" band shows instead (`reviewsState()` in `data/reviews.ts`).
+  - Reviews must be real, copied from Google or Justdial, with permission. The pull stops on one without a link to the original or without the doctor's confirmation.
+  - With fewer than 2 real reviews and no review/listing URLs in `reviewSummary` (the listing link is the Google link from the profile), the Reviews section and its nav link stay hidden. With URLs only, a "Your feedback matters" band shows instead (`reviewsState()` in `data/reviews.ts`).
 - No medical claims or guarantees ("cure", "100% success", "painless") and no diagnosis advice. Describe what is assessed and treated, in plain language.
 - Images:
   - Unsplash placeholders, allowed via `remotePatterns`, until the real photos arrive.
@@ -252,7 +251,7 @@ components/
   ui/           shadcn primitives + Pill, RotatingBadge, IconButton
   shapes/       BlobMask, ArchFrame, CurveDivider
   icons/        Ear, Nose, Throat, Allergy
-data/           site.ts (all content + image paths) · reviews.ts · posts.ts (articles) · services.ts (services, hub pages, conditions) · generated/settings.json + posts.json + catalog.json (CMS snapshots, committed)
+data/           site.ts (all content + image paths) · reviews.ts · posts.ts (articles) · services.ts (services, hub pages, conditions) · faqs.ts (questions) · scopeViews.ts (gallery) · generated/settings.json + posts.json + catalog.json + extras.json (CMS snapshots, committed)
 lib/            utils.ts (cn) · site-helpers.ts (links, isTodo) · motion.ts (fadeUp, stagger, wordReveal) · content-schema.ts (zod, build time only)
 scripts/        pull-content.ts (Sanity → data/generated/*.json, runs as prebuild)
 prompts/        approved implementation prompts
@@ -268,7 +267,7 @@ reference/      design.png
 - JSON-LD in `app/layout.tsx` or `app/page.tsx`:
   - `Physician` + `MedicalClinic`
   - address, `openingHoursSpecification` (Mon–Sat 14:30–21:00), `priceRange`, `telephone` (only if not TODO), `sameAs` → the Quickobook URL
-  - `FAQPage` built from `faqs`
+  - `FAQPage` built from `data/faqs.ts`
 - Generate all JSON-LD from `data/*.ts`, never hand-copied. Escape `<` as `<` (see the Next JSON-LD guide).
 - Never put TODO values or invented data into structured data. Omit the field instead.
 - Use `metadataBase` from `site.url`, plus canonical URL, Open Graph and Twitter card.

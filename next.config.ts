@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import catalog from "./data/generated/catalog.json";
+import extras from "./data/generated/extras.json";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -14,8 +15,9 @@ const nextConfig: NextConfig = {
       { source: "/services/sinus", destination: "/services/sinus-surgery", permanent: true },
       { source: "/services/throat", destination: "/services/tonsil-surgery", permanent: true },
       { source: "/services/endoscopy", destination: "/services?type=endoscopy", permanent: true },
-      // services hidden in the admin; temporary, because they can be shown again
+      // services and gallery photos hidden in the admin; temporary, because they can be shown again
       ...catalog.hiddenSlugs.map((slug) => ({ source: `/services/${slug}`, destination: "/services", permanent: false })),
+      ...extras.hiddenPhotoSlugs.map((slug) => ({ source: `/gallery/${slug}`, destination: "/gallery", permanent: false })),
     ];
   },
   partialPrefetching: true,

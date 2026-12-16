@@ -7,8 +7,9 @@
  * `chamber`, `quickFacts` and `footer.social` (same shapes as before, so components don't change).
  * An empty field becomes "TODO", which the site hides or shows as a placeholder.
  *
- * Services, hub pages and conditions are in data/services.ts, articles in data/posts.ts (both from the admin).
- * Everything else below (FAQs, page headings…) is still edited here.
+ * Also from the admin: services, hub pages and conditions (data/services.ts), articles (data/posts.ts), questions and
+ * answers (data/faqs.ts), reviews (data/reviews.ts) and gallery photos (data/scopeViews.ts).
+ * Everything else below (page headings, button labels…) is still edited here.
  */
 
 import { formatTime } from "@/lib/chamber-hours";
@@ -78,7 +79,7 @@ const timings = mainGroup
   : { days: "By appointment", hours: "please call to confirm", quick: "Call for timings", quickShort: "Call for timings" };
 
 /** every group, for sentences: "Monday – Saturday, 2:30 PM – 9:00 PM and Sunday, 10:00 AM – 1:00 PM" */
-const allTimings = hourGroups
+export const allTimings = hourGroups
   .map((g) => `${dayRange(g.days, true)}, ${formatTime(g.open)} – ${formatTime(g.close)}`)
   .join(" and ");
 
@@ -295,6 +296,7 @@ export const booking = {
   /** labels shown in the select on phones; the WhatsApp message always uses the full slot */
   timeSlotsShort: ["2:30–4", "4–6", "6–7:30", "7:30–9"] as const,
   /** same-day bookings allowed only before this hour (24h, Asia/Kolkata) */
+  // the answer to "Can I book for the same day?" (edited in the admin) names this hour too
   sameDayCutoffHour: 9,
   /** 0 = Sunday */
   closedWeekdays: [0] as number[],
@@ -448,12 +450,7 @@ export const serviceFilters = [
 ] as const satisfies readonly { key: ServiceFilter | "all"; label: string }[];
 export type ServiceFilterKey = (typeof serviceFilters)[number]["key"];
 
-
-/** White FAQ band. Answers are built from the data above so facts stay in sync; also the source of the FAQPage JSON-LD. */
-export type FaqItem = { id: string; q: string; a: string };
-
-const closedDays = chamber.schedule.filter((d) => d.open === null).map((d) => d.day);
-const sameDayCutoff = formatTime(`${String(booking.sameDayCutoffHour).padStart(2, "0")}:00`);
+export const closedDays = chamber.schedule.filter((d) => d.open === null).map((d) => d.day);
 export const fullAddress = [
   site.address.hospital,
   site.address.street,
@@ -464,53 +461,13 @@ export const fullAddress = [
   .filter(Boolean)
   .join(", ");
 
+/** White FAQ band: heading only, the questions are in data/faqs.ts */
 export const faq = {
   eyebrow: "Good to know",
   titleLead: "Questions patients",
   titleAccent: "ask",
   intro: "Can't find your answer? Message us on WhatsApp and we'll help.",
   whatsappMessage: "Hello, I have a question about an appointment.",
-  items: [
-    {
-      id: "timings",
-      q: "What are the consultation timings?",
-      a: `${site.name} sees patients ${allTimings || `${site.days}, ${site.hours}`}, at ${site.address.hospital}, ${site.address.area}, ${site.address.locality}.${
-        closedDays.length ? ` The chamber is closed on ${closedDays.join(" and ")}s.` : ""
-      }`,
-    },
-    {
-      id: "fee",
-      q: "What is the consultation fee?",
-      a: chamber.feeNote
-        ? `The consultation fee is ${site.fee}, ${chamber.feeNote.charAt(0).toLowerCase()}${chamber.feeNote.slice(1)}.`
-        : `The consultation fee is ${site.fee}.`,
-    },
-    {
-      id: "booking",
-      q: "How do I book an appointment?",
-      a: "Fill in the booking form at the top of this page and send it on WhatsApp, call us, or book online through Quickobook. Online booking has a small confirmation fee charged by the booking platform.",
-    },
-    {
-      id: "same-day",
-      q: "Can I book for the same day?",
-      a: `Yes. For same-day online booking, please book before ${sameDayCutoff}. You can also call or message us on WhatsApp.`,
-    },
-    {
-      id: "children",
-      q: "Does the doctor see children?",
-      a: "Yes. Dr. Das treats children, adults and senior citizens, including ear infections, tonsils, adenoids and blocked noses in children.",
-    },
-    {
-      id: "bring",
-      q: "What should I bring to my appointment?",
-      a: "Please bring your old prescriptions, any test reports (hearing tests, X-ray or CT scans) and a list of the medicines you are taking now.",
-    },
-    {
-      id: "location",
-      q: "Where exactly is the chamber?",
-      a: `At ${fullAddress}. Use the map above for directions.`,
-    },
-  ] as FaqItem[],
 };
 
 /** Directions from the visitor's location (Google Maps, new tab) */

@@ -27,7 +27,7 @@ export function ScopePhoto({
         className="object-cover"
         style={{
           objectPosition: `${view.focus.x}% ${view.focus.y}%`,
-          transform: `rotate(${view.rotate ?? 0}deg) scale(${view.zoom ?? 1})`,
+          transform: `rotate(${view.rotate}deg) scale(${view.zoom})`,
         }}
       />
     </div>

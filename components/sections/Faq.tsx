@@ -1,3 +1,4 @@
+import { faqs } from "@/data/faqs";
 import { faq, site } from "@/data/site";
 import { telHref, whatsappUrl } from "@/lib/site-helpers";
 import { cn } from "@/lib/utils";
@@ -48,7 +49,7 @@ export function Faq({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) 
         </RevealHeader>
 
         <div className="lg:col-span-7">
-          <FaqList items={faq.items} />
+          <FaqList items={faqs} />
         </div>
       </div>
     </section>

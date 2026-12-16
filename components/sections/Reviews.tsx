@@ -57,13 +57,9 @@ function ReviewCard({ r, className }: { r: Review; className?: string }) {
           <Stars rating={r.rating} />
         </div>
         <p className="mt-3 text-[11px] text-ink/50">
-          {r.sourceUrl ? (
-            <a href={r.sourceUrl} {...ext} className="hover:underline">
-              via {r.source}
-            </a>
-          ) : (
-            <>via {r.source}</>
-          )}
+          <a href={r.sourceUrl} {...ext} className="hover:underline">
+            {r.source === "Other" ? "See the original" : `via ${r.source}`}
+          </a>
         </p>
       </div>
     </CardReveal>

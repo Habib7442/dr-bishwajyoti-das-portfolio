@@ -237,3 +237,84 @@ export const contentCatalogSchema = z.object({
 });
 
 export type ContentCatalog = z.output<typeof contentCatalogSchema>;
+
+/* ---------------- FAQs, reviews and gallery ---------------- */
+
+/** Questions whose answer data/faqs.ts builds from the profile, so a new fee or timing changes it too. Same list as in the admin. */
+export const AUTO_FAQS = ["timings", "fee", "location"] as const;
+export type AutoFaq = (typeof AUTO_FAQS)[number];
+const isAuto = (id: string) => (AUTO_FAQS as readonly string[]).includes(id);
+const httpsUrl = z.string().max(600).regex(/^https:\/\/[^\s/\\][^\s\\]*$/, "must start with https://");
+
+const faqFields = { id: z.string().regex(/^[a-z0-9-]{1,90}$/), question: required(120) };
+/** `id` = the Sanity id without "faq-". The stored answer of an automatic question is an old copy, so it is dropped. */
+export const faqDocSchema = z
+  .object({ ...faqFields, answer: text(600) })
+  .refine((f) => f.answer !== "" || isAuto(f.id), "the answer is missing")
+  .transform((f) => ({ ...f, answer: isAuto(f.id) ? null : f.answer }));
+
+const reviewFields = {
+  name: required(60),
+  rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
+  text: required(1500),
+  headline: text(80),
+  tag: z.enum(["Ear", "Nose", "Throat", "Allergy", "General"]).nullish().transform((v) => v ?? null),
+  source: z.enum(["Google", "Justdial", "Practo", "Other"]),
+  sourceUrl: httpsUrl,
+  date: text(20),
+};
+/** A shown review. Without the doctor's confirmation (real, word for word, patient agreed) the pull stops. */
+export const reviewDocSchema = z.object({ ...reviewFields, permissionConfirmed: z.literal(true, "the confirmation box isn't ticked") });
+
+const summary = z
+  .object({
+    rating: z.number().min(1).max(5).nullish().transform((v) => v ?? null),
+    count: z.number().int().min(1).max(100_000).nullish().transform((v) => v ?? null),
+    writeReviewUrl: link,
+  })
+  .refine((v) => (v.rating === null) === (v.count === null), "fill in both the rating and the number of reviews, or neither");
+export const reviewSummaryDocSchema = summary;
+
+const percent = z.number().min(0).max(100);
+const photoFields = {
+  slug,
+  title: required(60),
+  text: required(220),
+  caption: required(120),
+  /**
+   * How the circle is cut from the photos of the first import: `focus` = object-position in %, `rotate` turns the photo
+   * to the standard view, `zoom` keeps the black scope edge out. Photos from the admin are already cut to the circle.
+   */
+  focus: z.object({ x: percent, y: percent }).nullish().transform((v) => ({ x: v?.x ?? 50, y: v?.y ?? 50 })),
+  rotate: z.union([z.literal(0), z.literal(180)]).nullish().transform((v) => v ?? 0),
+  zoom: z.number().min(1).max(3).nullish().transform((v) => v ?? 1),
+};
+/** A shown gallery photo. The 8 imported ones have no permissionConfirmed; every save in the admin sets it. */
+export const galleryDocSchema = z.object({
+  ...photoFields,
+  image: z.object({ asset: z.object({ _ref: assetRef }), alt: required(160) }),
+  services: serviceRefs(4),
+  permissionConfirmed: z.literal(true, "the confirmation box isn't ticked").nullish(),
+});
+
+/** The committed snapshot of everything in this section */
+export const contentExtrasSchema = z.object({
+  faqs: z.array(z.object({ ...faqFields, answer: z.string().nullable() })).min(1, "at least one question must be shown"),
+  reviews: z.array(z.object(reviewFields)),
+  reviewSummary: summary,
+  gallery: z
+    .array(
+      z.object({
+        ...photoFields,
+        image: z.string().startsWith("https://cdn.sanity.io/images/"),
+        alt: z.string().min(1),
+        /** slugs of shown services */
+        services: z.array(slug),
+      }),
+    )
+    .min(1, "at least one gallery photo must be shown"),
+  /** hidden photos that were on the website before: next.config.ts sends their address to /gallery */
+  hiddenPhotoSlugs: z.array(slug),
+});
+
+export type ContentExtras = z.output<typeof contentExtrasSchema>;

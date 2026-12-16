@@ -1,0 +1,182 @@
+{
+  "faqs": [
+    {
+      "id": "timings",
+      "question": "What are the consultation timings?",
+      "answer": null
+    },
+    {
+      "id": "fee",
+      "question": "What is the consultation fee?",
+      "answer": null
+    },
+    {
+      "id": "booking",
+      "question": "How do I book an appointment?",
+      "answer": "Fill in the booking form at the top of this page and send it on WhatsApp, call us, or book online through Quickobook. Online booking has a small confirmation fee charged by the booking platform."
+    },
+    {
+      "id": "same-day",
+      "question": "Can I book for the same day?",
+      "answer": "Yes. For same-day online booking, please book before 9:00 AM. You can also call or message us on WhatsApp."
+    },
+    {
+      "id": "children",
+      "question": "Does the doctor see children?",
+      "answer": "Yes. Dr. Das treats children, adults and senior citizens, including ear infections, tonsils, adenoids and blocked noses in children."
+    },
+    {
+      "id": "bring",
+      "question": "What should I bring to my appointment?",
+      "answer": "Please bring your old prescriptions, any test reports (hearing tests, X-ray or CT scans) and a list of the medicines you are taking now."
+    },
+    {
+      "id": "location",
+      "question": "Where exactly is the chamber?",
+      "answer": null
+    }
+  ],
+  "reviews": [],
+  "reviewSummary": {
+    "rating": null,
+    "count": null,
+    "writeReviewUrl": ""
+  },
+  "gallery": [
+    {
+      "slug": "laryngoscopy",
+      "title": "Laryngoscopy",
+      "text": "A camera view of the voice box. It helps check hoarse voice, throat pain and swallowing problems.",
+      "caption": "Laryngoscopy: a camera view of the voice box",
+      "focus": {
+        "x": 40,
+        "y": 50
+      },
+      "rotate": 180,
+      "zoom": 1.1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/43ed5b9806492c7c3d77733047964497fffe15c5-1057x752.jpg?w=1200&auto=format",
+      "alt": "Laryngoscopy view of the voice box showing the vocal cords, airway and epiglottis",
+      "services": [
+        "laryngoscopy"
+      ]
+    },
+    {
+      "slug": "otoendoscopy",
+      "title": "Otoendoscopy",
+      "text": "A camera view inside the ear. It helps check ear pain, discharge, blocked ears and hearing problems.",
+      "caption": "Otoendoscopy: a camera view of the eardrum",
+      "focus": {
+        "x": 64,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1.1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/c84a4e423815f5a82332ed1d754f79aa993f29ea-930x749.jpg?w=1200&auto=format",
+      "alt": "Otoendoscopy view inside the ear showing the eardrum, ear bone and ear canal",
+      "services": [
+        "otoendoscopy",
+        "ear-diseases"
+      ]
+    },
+    {
+      "slug": "normal-eardrum",
+      "title": "A Normal Eardrum",
+      "text": "An otoendoscopy view of a normal-looking eardrum. It helps to compare with ear problems such as an infection or a hole in the eardrum.",
+      "caption": "A normal-looking eardrum, seen on otoendoscopy",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1.1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/4ac53f37886d0c01fd218dfc852a64bcfcba2b91-960x1280.jpg?w=1200&auto=format",
+      "alt": "Otoendoscopy view of a normal-looking eardrum at the end of the ear canal",
+      "services": [
+        "otoendoscopy",
+        "hearing-loss"
+      ]
+    },
+    {
+      "slug": "nasal-endoscopy",
+      "title": "Nasal Endoscopy",
+      "text": "A camera view inside the nose. It helps check a blocked nose, sinus problems, nasal polyps and a bent nasal septum.",
+      "caption": "Diagnostic nasal endoscopy: a camera view inside the nose",
+      "focus": {
+        "x": 63,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1.08,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/3d2c89a400d0c654f81a9855aca9fe81ce342362-1280x1161.jpg?w=1200&auto=format",
+      "alt": "Diagnostic nasal endoscopy view of the inside of the nasal cavity",
+      "services": [
+        "nasal-endoscopy",
+        "sinus-surgery"
+      ]
+    },
+    {
+      "slug": "adenoids",
+      "title": "Adenoids in a Child",
+      "text": "A nasal endoscopy view in a child, showing enlarged adenoid tissue at the back of the nose. Enlarged adenoids can cause a blocked nose, mouth breathing and snoring.",
+      "caption": "Enlarged adenoid tissue in a child, seen on diagnostic nasal endoscopy",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1.12,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/7d9dbb01d10b764799c48fc09c46abcd76c477c6-544x544.jpg?w=1200&auto=format",
+      "alt": "Diagnostic nasal endoscopy view in a child showing enlarged adenoid tissue at the back of the nose",
+      "services": [
+        "adenoids",
+        "snoring"
+      ]
+    },
+    {
+      "slug": "faciomaxillary-fracture",
+      "title": "Facial Bone Fracture on CT",
+      "text": "A 3D CT scan of the face after an injury, showing a faciomaxillary fracture: a break in the bones of the face and jaw. The scan helps plan treatment.",
+      "caption": "Faciomaxillary fracture seen on a 3D CT scan",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/90a80adcde306a9012b6c658c5be8ade54455b34-392x392.jpg?w=1200&auto=format",
+      "alt": "3D CT scan of the facial bones seen from the front, showing a faciomaxillary fracture",
+      "services": []
+    },
+    {
+      "slug": "otitis-externa-perichondritis",
+      "title": "Otitis Externa with Perichondritis",
+      "text": "A red, swollen outer ear from an infection of the ear canal skin (diffuse otitis externa) that has spread to the ear cartilage (perichondritis). A painful, swollen ear like this should be checked early.",
+      "caption": "Diffuse otitis externa with perichondritis of the outer ear",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/00efe15e5238d7981c7da7e2bba3f70c7fba553e-680x680.jpg?w=1200&auto=format",
+      "alt": "Side view of a patient's outer ear that is red and swollen from otitis externa with perichondritis",
+      "services": []
+    },
+    {
+      "slug": "oral-cavity-tumor",
+      "title": "Oral Cavity Tumor",
+      "text": "An examination view of the mouth showing a tumor (an abnormal growth) inside the oral cavity. A lump, sore or patch in the mouth that does not heal should be checked by a doctor.",
+      "caption": "A tumor in the oral cavity, seen on examination",
+      "focus": {
+        "x": 50,
+        "y": 50
+      },
+      "rotate": 0,
+      "zoom": 1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/d655d33048b96acd393ca862c69325b9881f9291-700x700.jpg?w=1200&auto=format",
+      "alt": "Examination view of an open mouth, with the tongue held down, showing a tumor inside the oral cavity",
+      "services": []
+    }
+  ],
+  "hiddenPhotoSlugs": []
+}

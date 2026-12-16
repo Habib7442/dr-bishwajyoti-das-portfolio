@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { conditions, services, type Hub, type Service } from "@/data/services";
-import { chamber, faq, footer, pages, quickFacts, quickFactsShort, site } from "@/data/site";
+import { faqs } from "@/data/faqs";
+import { chamber, footer, pages, quickFacts, quickFactsShort, site } from "@/data/site";
 import { openingHoursSpec } from "@/lib/chamber-hours";
 import type { Post } from "@/data/posts";
 import { isTodo } from "@/lib/site-helpers";
@@ -136,7 +137,7 @@ const ids = {
 };
 
 // same strings the FAQ section shows, so markup always matches visible content; TODO answers are skipped
-const faqEntities = faq.items
+const faqEntities = faqs
   .filter((f) => !/TODO/i.test(f.q) && !/TODO/i.test(f.a))
   .map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }));
 

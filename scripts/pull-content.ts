@@ -3,6 +3,7 @@
  *   data/generated/settings.json  doctor profile + chamber (used by data/site.ts)
  *   data/generated/posts.json     published articles, newest first (used by data/posts.ts)
  *   data/generated/catalog.json   visible services, hub pages and conditions (used by data/services.ts)
+ *   data/generated/extras.json    shown FAQs, reviews and gallery photos (used by data/faqs.ts, reviews.ts, scopeViews.ts)
  * All are validated before any is written, so a snapshot is never half new.
  *
  * Runs automatically before `next build` (npm "prebuild"). Run it by hand with `npm run content:pull`.
@@ -22,14 +23,20 @@ import type { z } from "zod";
 import {
   conditionDocSchema,
   contentCatalogSchema,
+  contentExtrasSchema,
   contentPostSchema,
   contentSettingsSchema,
+  faqDocSchema,
+  galleryDocSchema,
   HUB_KEYS,
   hubDocSchema,
   postDocSchema,
+  reviewDocSchema,
+  reviewSummaryDocSchema,
   serviceDocSchema,
   settingsDocSchema,
   type ContentCatalog,
+  type ContentExtras,
   type ContentPost,
   type ContentSettings,
 } from "../lib/content-schema";
@@ -38,6 +45,7 @@ const DIR = join(process.cwd(), "data", "generated");
 const SETTINGS = join(DIR, "settings.json");
 const POSTS = join(DIR, "posts.json");
 const CATALOG = join(DIR, "catalog.json");
+const EXTRAS = join(DIR, "extras.json");
 const API_VERSION = "v2025-02-19";
 const IMAGE_PARAMS = "?w=1200&auto=format"; // must match images.remotePatterns in next.config.ts
 
@@ -47,7 +55,7 @@ const dataset = process.env.SANITY_DATASET || process.env.NEXT_PUBLIC_SANITY_DAT
 const token = process.env.SANITY_READ_TOKEN || "";
 
 function fail(message: string): never {
-  if (onVercel || ![SETTINGS, POSTS, CATALOG].every((f) => existsSync(f))) {
+  if (onVercel || ![SETTINGS, POSTS, CATALOG, EXTRAS].every((f) => existsSync(f))) {
     console.error(`✗ pull-content: ${message}`);
     console.error(onVercel ? "  Build stopped so the live site keeps its previous version." : "  No snapshot to fall back to.");
     process.exit(1);
@@ -75,8 +83,8 @@ const describe = (error: z.ZodError) => error.issues.map((i) => `${i.path.join("
 function parse<T extends z.ZodType>(schema: T, raw: unknown, what: string): z.output<T> {
   const doc = schema.safeParse(raw);
   if (doc.success) return doc.data;
-  const { title, name } = (raw ?? {}) as { title?: string; name?: string };
-  fail(`the ${what} "${title ?? name ?? "(untitled)"}" failed validation: ${describe(doc.error)}`);
+  const { title, name, question } = (raw ?? {}) as { title?: string; name?: string; question?: string };
+  fail(`the ${what} "${title ?? name ?? question ?? "(untitled)"}" failed validation: ${describe(doc.error)}`);
 }
 
 function toPost(raw: unknown): ContentPost {
@@ -89,6 +97,10 @@ function toPost(raw: unknown): ContentPost {
 }
 
 type RawCatalog = { services?: unknown[]; hubs?: unknown[]; conditions?: unknown[]; hiddenSlugs?: unknown[] };
+
+/** Service document id → slug, for the services that are shown */
+const shownSlugs = (raw: RawCatalog) =>
+  new Map((raw.services ?? []).map((s) => parse(serviceDocSchema, s, "service")).map((s) => [s._id, s.slug]));
 
 /** Document ids become slugs. Links to services that aren't shown are left out, so pages never meet a missing one. */
 function toCatalog(raw: RawCatalog): ContentCatalog {
@@ -125,6 +137,29 @@ function toCatalog(raw: RawCatalog): ContentCatalog {
   return catalog.data;
 }
 
+type RawExtras = { faqs?: unknown[]; reviews?: unknown[]; reviewSummary?: unknown; gallery?: unknown[]; hiddenPhotoSlugs?: unknown[] };
+
+function toExtras(raw: RawExtras, slugOf: Map<string, string>): ContentExtras {
+  const gallery = (raw.gallery ?? []).map((g) => parse(galleryDocSchema, g, "gallery photo"));
+  const repeated = gallery.find((g, i) => gallery.findIndex((x) => x.slug === g.slug) !== i);
+  if (repeated) fail(`two gallery photos use the web address "${repeated.slug}"`);
+
+  const extras = contentExtrasSchema.safeParse({
+    faqs: (raw.faqs ?? []).map((f) => parse(faqDocSchema, f, "question")),
+    reviews: (raw.reviews ?? []).map((r) => parse(reviewDocSchema, r, "review")),
+    reviewSummary: parse(reviewSummaryDocSchema, raw.reviewSummary ?? {}, "review settings"),
+    gallery: gallery.map(({ image, services, ...g }) => ({
+      ...g,
+      image: imageUrl(image.asset._ref),
+      alt: image.alt,
+      services: services.flatMap((id) => slugOf.get(id) ?? []),
+    })),
+    hiddenPhotoSlugs: (raw.hiddenPhotoSlugs ?? []).filter((s) => !gallery.some((g) => g.slug === s)),
+  });
+  if (!extras.success) fail(`the FAQs, reviews or gallery failed validation: ${describe(extras.error)}`);
+  return extras.data;
+}
+
 function write(file: string, data: unknown, label: string) {
   const json = `${JSON.stringify(data, null, 2)}\n`;
   // ignore line endings: git may check the file out with CRLF on Windows
@@ -155,11 +190,22 @@ async function main() {
       },
       "conditions": *[_type == "condition" && status != "removed"] | order(order asc, name asc){ name, group, "service": service._ref },
       "hiddenSlugs": *[_type == "service" && published == false && slugLocked == true && status != "removed"] | order(slug asc).slug
+    },
+    "extras": {
+      "faqs": *[_type == "faq" && published != false && status != "removed"] | order(order asc, _id asc){ "id": string::split(_id, "faq-")[1], question, answer },
+      "reviews": *[_type == "review" && published == true] | order(order asc, _id asc){
+        name, rating, text, headline, tag, source, sourceUrl, date, permissionConfirmed
+      },
+      "reviewSummary": *[_id == "reviewSummary"][0]{ rating, count, writeReviewUrl },
+      "gallery": *[_type == "galleryItem" && published != false] | order(order asc, _id asc){
+        slug, title, text, caption, focus, rotate, zoom, image, "services": services[]._ref, permissionConfirmed
+      },
+      "hiddenPhotoSlugs": *[_type == "galleryItem" && published == false && slugLocked == true] | order(slug asc).slug
     }
   }`);
   const url = `https://${projectId}.api.sanity.io/${API_VERSION}/data/query/${dataset}?query=${query}&perspective=published`;
 
-  let body: { result?: { settings?: unknown; posts?: unknown[]; catalog?: RawCatalog } };
+  let body: { result?: { settings?: unknown; posts?: unknown[]; catalog?: RawCatalog; extras?: RawExtras } };
   try {
     const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) fail(`Sanity answered ${res.status} ${res.statusText}${res.status === 401 ? " (check SANITY_READ_TOKEN)" : ""}.`);
@@ -185,9 +231,12 @@ async function main() {
 
   const catalog = toCatalog(body.result.catalog ?? {});
 
+  const extras = toExtras(body.result.extras ?? {}, shownSlugs(body.result.catalog ?? {}));
+
   write(SETTINGS, snapshot, "settings");
   write(POSTS, posts, `articles (${posts.length} published)`);
   write(CATALOG, catalog, `services (${catalog.services.length} shown, ${catalog.conditions.length} conditions)`);
+  write(EXTRAS, extras, `FAQs (${extras.faqs.length}), reviews (${extras.reviews.length}) and gallery (${extras.gallery.length} photos)`);
 }
 
 main();

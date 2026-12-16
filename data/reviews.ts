@@ -1,35 +1,27 @@
 /**
- * REAL REVIEWS ONLY.
- * - Copy each review word for word from a public review of Dr. Biswajyoti Das (Google, Justdial, Practo…).
- *   It may be trimmed with "…", but never reworded, "improved" or written from scratch.
- * - Use the patient's name exactly as it appears publicly.
- * - `headline` only if the original review has its own title.
- * - Never invent reviews, ratings or review counts. Leave things empty/null until verified.
+ * REAL REVIEWS ONLY, added in the admin panel. `scripts/pull-content.ts` copies the shown ones into
+ * data/generated/extras.json before every build, and stops the build when one has no link to the original or no
+ * confirmation (real, copied word for word, the patient agreed). Don't edit them here or in the JSON.
+ * - Never invent reviews, ratings or review counts.
  * - No Review / AggregateRating JSON-LD: Google doesn't allow self-serving review markup.
  */
 
-export type Review = {
-  name: string; // exactly as shown publicly (e.g. "Rahul D.")
-  rating: 1 | 2 | 3 | 4 | 5;
-  text: string; // word for word; may be trimmed with "…" but never reworded
-  headline?: string; // ONLY if the review itself has a title
-  tag?: "Ear" | "Nose" | "Throat" | "Allergy" | "General";
-  source: "Google" | "Justdial" | "Practo" | "Other";
-  sourceUrl?: string; // link to the original review or listing
-  date?: string; // as shown, e.g. "March 2026"
-};
+import type { ContentExtras } from "@/lib/content-schema";
+import { isTodo } from "@/lib/site-helpers";
+import { footer } from "./site";
+import snapshot from "./generated/extras.json";
 
-export const reviews: Review[] = [
-  // Paste real reviews here. Leave empty until you have them.
-];
+// checked by scripts/pull-content.ts; "unknown" because the JSON's inferred type changes with its content
+const extras = snapshot as unknown as ContentExtras;
+
+export type Review = ContentExtras["reviews"][number];
+export const reviews = extras.reviews;
 
 export const reviewSummary = {
-  // ONLY fill these from the real listing; leave null until verified.
-  rating: null as number | null, // e.g. 4.8
-  count: null as number | null, // e.g. 126
+  ...extras.reviewSummary,
   source: "Google",
-  listingUrl: "https://www.google.com/search?kgmid=/g/11xrzdqv8z", // the doctor's Google Business Profile
-  writeReviewUrl: "", // Google "write a review" link (g.page/r/…/review)
+  /** the Google Business Profile link from "My Profile & Chamber" */
+  listingUrl: isTodo(footer.social.google) ? "" : footer.social.google,
 };
 
 /**

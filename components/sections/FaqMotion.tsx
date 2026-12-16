@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion } from "motion/react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { Plus } from "lucide-react";
-import type { FaqItem } from "@/data/site";
+import type { FaqItem } from "@/data/faqs";
 import { ease } from "@/lib/motion";
 import { useReveal } from "@/lib/use-reveal";
 
