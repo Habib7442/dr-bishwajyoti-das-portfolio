@@ -1,1 +1,904 @@
-[]
+[
+  {
+    "title": "Dust allergy at home: common triggers and when to see a doctor",
+    "slug": "dust-allergy-at-home",
+    "topic": "Allergy",
+    "excerpt": "Sneezing or a blocked nose at home? Learn where dust collects, what to note down and when to see an ENT doctor.",
+    "service": "",
+    "sources": [],
+    "publishedAt": "2026-12-16T04:30:28.883Z",
+    "contentUpdatedAt": "2026-12-16T04:30:28.883Z",
+    "cover": {
+      "url": "https://cdn.sanity.io/images/7b8irdto/production/3785a2f8b28f13c3705ebb9c9e7b92e319b1cdec-1586x992.webp?w=1200&auto=format",
+      "alt": "Woman sneezing into a tissue at home, with the words \"Dust Allergy at Home? Common triggers and when to see a doctor\""
+    },
+    "body": [
+      {
+        "_type": "photo",
+        "_key": "b0",
+        "url": "https://cdn.sanity.io/images/7b8irdto/production/f8b02b65692a1023db4beebd80bbcd796d04c868-1536x1024.webp?w=1200&auto=format",
+        "alt": "Pillows and cotton bedding on a neatly made bed beside a sunny window",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s0",
+            "text": "Do you sneeze when you make the bed, or wake up with a blocked nose that gets better once you go out? Dust at home may be one of the reasons. This guide explains the common triggers, small changes that may help, and when it is worth seeing an ENT doctor.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b2s0",
+            "text": "What is a dust allergy?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b3s0",
+            "text": "A dust allergy happens when the body's defence system reacts to tiny particles in house dust. The reaction is often not to the dust itself, but to what is in it:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b4s0",
+            "text": "Dust mites:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b4s1",
+            "text": " very small creatures that live in bedding, mattresses and soft furniture. They are too small to see.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b5s0",
+            "text": "Mould:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b5s1",
+            "text": " grows in damp corners, bathrooms and walls with seepage.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b6s0",
+            "text": "Pet dander:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b6s1",
+            "text": " tiny flakes of skin from cats, dogs and other animals.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b7s0",
+            "text": "Cockroach particles:",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b7s1",
+            "text": " can mix with dust, especially in kitchens and store rooms.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b8s0",
+            "text": "Dust mites and mould do well in warm, humid weather, so some people notice more trouble during the rainy months.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b9s0",
+            "text": "Where dust collects at home",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b10s0",
+            "text": "Dust settles in more places than the floor. Common spots include:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b11s0",
+            "text": "Pillows, mattresses and blankets",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b12s0",
+            "text": "Curtains, carpets and rugs",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b13s0",
+            "text": "Cloth sofas and cushions",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b14s0",
+            "text": "Soft toys",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b15s0",
+            "text": "Ceiling fans and the tops of cupboards",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b16s0",
+            "text": "Air conditioner filters",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b17s0",
+            "text": "Old books, papers and stored clothes",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b18s0",
+            "text": "Signs people often notice",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b19s0",
+            "text": "Sneezing many times in a row",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b20s0",
+            "text": "A runny or blocked nose",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b21s0",
+            "text": "An itchy nose, throat or eyes",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b22s0",
+            "text": "Watery or red eyes",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b23s0",
+            "text": "Mucus dripping down the back of the throat",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b24s0",
+            "text": "Poor sleep because of a blocked nose",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b25s0",
+            "text": "These signs can look like a common cold. A cold usually gets better within a week or two. Allergy signs may last longer, or keep coming back in the same place or at the same time of day. Other nose and sinus problems can feel similar, so a check-up helps to find the reason.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b26s0",
+            "text": "Simple habits that may help",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b27s0",
+            "text": "No home can be completely free of dust, but these steps can reduce it:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b28s0",
+            "text": "Wash bed sheets and pillow covers every week, in hot water if the fabric allows it.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b29s0",
+            "text": "Wipe surfaces with a damp cloth. Dry dusting pushes dust back into the air.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b30s0",
+            "text": "Mop the floor after sweeping, or use a vacuum cleaner if you have one.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b31s0",
+            "text": "Clean ceiling fans and air conditioner filters regularly.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b32s0",
+            "text": "Keep fewer carpets, heavy curtains and soft toys in the bedroom.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b33s0",
+            "text": "Repair leaks and keep damp rooms aired.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b34s0",
+            "text": "Wear a mask while cleaning, or ask someone else to do the dusty jobs.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b35s0",
+            "text": "When to see an ENT doctor",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b36s0",
+            "text": "Book a check-up if:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b37s0",
+            "text": "Your symptoms last more than two weeks or keep coming back",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b38s0",
+            "text": "A blocked nose disturbs your sleep, work or school",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b39s0",
+            "text": "You often need medicine from the shop to get through the day",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b40s0",
+            "text": "You have face pain, thick coloured mucus or a reduced sense of smell",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b41s0",
+            "text": "You have ear blockage or reduced hearing along with nose symptoms",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b42s0",
+            "text": "Your child often breathes through the mouth or snores",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b43s0",
+            "text": "Some nasal sprays for a blocked nose can make the blockage worse if they are used for more than a few days. Ask a doctor before using them for longer.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b44s0",
+            "text": "Get emergency medical help straight away",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b44s1",
+            "text": " if you have trouble breathing, or swelling of the face, lips or tongue.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b45s0",
+            "text": "What happens at your visit",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b46s0",
+            "text": "The doctor will ask when your symptoms started, what sets them off and which medicines you have tried. Your nose, throat and ears are usually examined. If needed, the doctor may suggest an allergy test or a closer look inside the nose.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b47s0",
+            "text": "Treatment depends on the cause. It may include reducing your triggers, medicines or other options that the doctor will explain to you.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b48s0",
+            "text": "It helps to bring:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b49s0",
+            "text": "A short note of when and where your symptoms happen",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b50s0",
+            "text": "The names of any medicines or sprays you use",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b51s0",
+            "text": "Old reports, if you have them",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "b52l0",
+            "_type": "link",
+            "href": "/book"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b52s0",
+            "text": "If dust seems to trouble you at home, you can ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "b52s1",
+            "text": "book an appointment",
+            "marks": [
+              "b52l0"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "b52s2",
+            "text": " for a check-up.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b53",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b53s0",
+            "text": "This article is for general information. It does not replace a check-up with your doctor.",
+            "marks": [
+              "em"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "photo",
+        "_key": "b54",
+        "url": "https://cdn.sanity.io/images/7b8irdto/production/e6e6ac8c936a14f315398e9020efb38367e5637d-1536x1024.webp?w=1200&auto=format",
+        "alt": "A hand wiping a wooden shelf with a damp light blue cloth",
+        "width": 1536,
+        "height": 1024
+      }
+    ]
+  }
+]

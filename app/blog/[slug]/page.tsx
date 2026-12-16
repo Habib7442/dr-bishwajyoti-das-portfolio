@@ -49,41 +49,45 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
       <div className="bg-base pt-36 pb-24">
         <div className="mx-auto max-w-[1200px] px-6 lg:px-16">
           <article aria-labelledby="article-title">
-            <Link href="/blog" className="inline-flex h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
-              <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-              {page.backLabel}
-            </Link>
-            <header className="mt-6">
-              <p className="text-xs font-medium tracking-[0.08em] text-ink/60 uppercase">{p.topic}</p>
-              <h1
-                id="article-title"
-                className="mt-4 max-w-[20ch] font-heading text-[clamp(2.5rem,5.5vw,4.25rem)] leading-none font-medium tracking-[-0.03em] break-words text-primary"
-              >
-                {p.title}
-              </h1>
-              <p className="mt-6 max-w-[60ch] text-base leading-[1.7] text-ink/80">{p.excerpt}</p>
-              <p className="mt-6 text-xs leading-normal text-ink/70">
-                By{" "}
-                <Link href="/about" className="font-medium text-primary underline underline-offset-4">
-                  {site.name}
-                </Link>
-                {!isTodo(site.qualifications) && `, ${site.qualifications}`} · <time dateTime={p.publishedAt}>{published}</time>
-                {updated !== published && (
-                  <>
-                    {" "}
-                    · {page.updatedLabel} <time dateTime={p.contentUpdatedAt}>{updated}</time>
-                  </>
-                )}
-              </p>
-            </header>
+            {/* cover first, then the text: both centred, the cover a little wider */}
+            <div className={`mx-auto ${p.cover ? "max-w-[880px]" : "max-w-[65ch]"}`}>
+              <Link href="/blog" className="inline-flex h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+                <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+                {page.backLabel}
+              </Link>
+              {p.cover && (
+                <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-[28px]">
+                  <Image src={p.cover.url} alt={p.cover.alt} fill preload sizes="(min-width: 928px) 880px, 100vw" className="object-cover" />
+                </div>
+              )}
+            </div>
+            <div className={`mx-auto max-w-[65ch] ${p.cover ? "mt-12" : "mt-6"}`}>
+              <header>
+                <p className="text-xs font-medium tracking-[0.08em] text-ink/60 uppercase">{p.topic}</p>
+                <h1
+                  id="article-title"
+                  className="mt-4 font-heading text-[clamp(2.5rem,4.5vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.03em] break-words text-primary"
+                >
+                  {p.title}
+                </h1>
+                <p className="mt-6 text-base leading-[1.7] text-ink/80">{p.excerpt}</p>
+                <p className="mt-6 text-xs leading-normal text-ink/70">
+                  By{" "}
+                  <Link href="/about" className="font-medium text-primary underline underline-offset-4">
+                    {site.name}
+                  </Link>
+                  {!isTodo(site.qualifications) && `, ${site.qualifications}`} · <time dateTime={p.publishedAt}>{published}</time>
+                  {updated !== published && (
+                    <>
+                      {" "}
+                      · {page.updatedLabel} <time dateTime={p.contentUpdatedAt}>{updated}</time>
+                    </>
+                  )}
+                </p>
+              </header>
+            </div>
 
-            {p.cover && (
-              <div className="relative mt-12 aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[28px]">
-                <Image src={p.cover.url} alt={p.cover.alt} fill preload sizes="(min-width: 928px) 880px, 100vw" className="object-cover" />
-              </div>
-            )}
-
-            <div className="mt-12 max-w-[65ch]">
+            <div className="mx-auto mt-12 max-w-[65ch]">
               <ArticleBody body={p.body} />
 
               {p.sources.length > 0 && (
