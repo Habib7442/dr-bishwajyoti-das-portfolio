@@ -113,15 +113,17 @@ function StatValue({ value }: { value: string }) {
   const inView = useReveal(ref);
   const reduce = useReducedMotion();
   const parsed = parseNumeric(value);
-  const [shown, setShown] = useState(parsed && !reduce ? `${parsed.prefix}0${parsed.suffix}` : value);
+  const [shown, setShown] = useState(parsed ? `${parsed.prefix}0${parsed.suffix}` : value);
 
   useEffect(() => {
-    if (!parsed || reduce || !inView) return;
+    // reduced motion: no count-up, straight to the value. `reduce` must not change the first render: the server
+    // doesn't know it, so the number in the HTML would differ (React error #418)
+    if (!parsed || !inView) return;
     const fmt = (v: number) => {
       const r = Math.round(v);
       return `${parsed.prefix}${parsed.grouped ? r.toLocaleString("en-IN") : r}${parsed.suffix}`;
     };
-    const controls = animate(0, parsed.n, { duration: 1.6, ease, onUpdate: (v) => setShown(fmt(v)) });
+    const controls = animate(0, parsed.n, { duration: reduce ? 0 : 1.6, ease, onUpdate: (v) => setShown(fmt(v)) });
     return () => controls.stop();
     // parsed is derived from value
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -130,7 +132,7 @@ function StatValue({ value }: { value: string }) {
   return (
     <>
       <span ref={ref} aria-hidden>
-        {reduce ? value : shown}
+        {shown}
       </span>
       <span className="sr-only">{value}</span>
     </>
