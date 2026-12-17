@@ -140,7 +140,7 @@ For UI tasks, also include:
   - With fewer than 2 real reviews and no review/listing URLs in `reviewSummary` (the listing link is the Google link from the profile), the Reviews section and its nav link stay hidden. With URLs only, a "Your feedback matters" band shows instead (`reviewsState()` in `data/reviews.ts`).
 - No medical claims or guarantees ("cure", "100% success", "painless") and no diagnosis advice. Describe what is assessed and treated, in plain language.
 - Images:
-  - Unsplash placeholders, allowed via `remotePatterns`, until the real photos arrive.
+  - Photos come from `/public` or the admin. `remotePatterns` allows only this project's folder on the Sanity CDN.
   - Warm, natural light, real people.
   - No blood, needles or surgery close-ups.
   - Every image has meaningful alt text.
@@ -175,6 +175,7 @@ For UI tasks, also include:
   - Motion components
 - Keep client components small and leaf-level.
 - Env vars (see `.env.example`): `NEXT_PUBLIC_SITE_URL` (canonical domain), and `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_READ_TOKEN` (the `website-read` Viewer token). The token is used only by `scripts/pull-content.ts`; never reference it from app code.
+- Security headers are set in `next.config.ts` (and in the admin's). Keep the two lists the same.
 - Don't add third-party scripts or trackers, or any Google Maps JS API. The map is a plain `<iframe>` embed URL taken from `site.mapEmbed`.
 
 ---

@@ -2,7 +2,20 @@ import type { NextConfig } from "next";
 import catalog from "./data/generated/catalog.json";
 import extras from "./data/generated/extras.json";
 
+// Browser protection, the same list as in the admin. No script rules: they need a nonce per request, which would end static rendering.
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   experimental: {
     agentFeedback: true,
   },
@@ -23,10 +36,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: [
-      // placeholder photos; remove once real photos live in /public
-      new URL("https://images.unsplash.com/**"),
-      // photos uploaded in the admin (Sanity CDN); the exact query string scripts/pull-content.ts adds
-      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**", search: "?w=1200&auto=format" },
+      // photos uploaded in the admin: only this project's folder on the Sanity CDN (the id is public, it is in every photo
+      // address), with the exact query string scripts/pull-content.ts adds
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/7b8irdto/production/**", search: "?w=1200&auto=format" },
     ],
     qualities: [75, 80],
   },

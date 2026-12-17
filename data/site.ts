@@ -19,8 +19,6 @@ import snapshot from "./generated/settings.json";
 
 const settings = snapshot as ContentSettings;
 
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
-
 /** empty admin field → "TODO" (hidden / placeholder on the site, never sent to JSON-LD) */
 const orTodo = (v: string) => v.trim() || "TODO";
 
@@ -130,7 +128,6 @@ export const site = {
   images: {
     // decorative background illustration (2400×1350 recommended); alt is empty on purpose
     hero: { src: "/images/hero-ear-cool.webp", alt: "" },
-    chamber: { src: unsplash("1519494026892-80bbd2d6fd0d"), alt: `Hospital reception desk (placeholder for ${addr.hospital})` },
   },
 };
 
