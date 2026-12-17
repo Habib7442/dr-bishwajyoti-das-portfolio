@@ -82,9 +82,11 @@ export function BookingCard() {
   function update<K extends keyof BookingForm>(key: K, value: BookingForm[K]) {
     const next = { ...form, [key]: value };
     setForm(next);
-    if (attempted || touched[key] || key === "date" || key === "problem") {
-      setErrors((e) => ({ ...e, [key]: validateField(key, next) }));
-      if (key === "date" || key === "problem") setTouched((t) => ({ ...t, [key]: true }));
+    if (attempted || touched[key] || key === "date" || key === "slot" || key === "problem") {
+      // another date can make the chosen slot right or wrong
+      const alsoSlot = key === "date" && next.slot !== "";
+      setErrors((e) => ({ ...e, [key]: validateField(key, next), ...(alsoSlot && { slot: validateField("slot", next) }) }));
+      if (key === "date" || key === "slot" || key === "problem") setTouched((t) => ({ ...t, [key]: true }));
     }
   }
 

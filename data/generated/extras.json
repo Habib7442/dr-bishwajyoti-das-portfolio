@@ -44,23 +44,6 @@
   },
   "gallery": [
     {
-      "slug": "laryngoscopy",
-      "title": "Laryngoscopy",
-      "text": "A camera view of the voice box. It helps check hoarse voice, throat pain and swallowing problems.",
-      "caption": "Laryngoscopy: a camera view of the voice box",
-      "focus": {
-        "x": 40,
-        "y": 50
-      },
-      "rotate": 180,
-      "zoom": 1.1,
-      "image": "https://cdn.sanity.io/images/7b8irdto/production/43ed5b9806492c7c3d77733047964497fffe15c5-1057x752.jpg?w=1200&auto=format",
-      "alt": "Laryngoscopy view of the voice box showing the vocal cords, airway and epiglottis",
-      "services": [
-        "laryngoscopy"
-      ]
-    },
-    {
       "slug": "otoendoscopy",
       "title": "Otoendoscopy",
       "text": "A camera view inside the ear. It helps check ear pain, discharge, blocked ears and hearing problems.",
@@ -76,6 +59,23 @@
       "services": [
         "otoendoscopy",
         "ear-diseases"
+      ]
+    },
+    {
+      "slug": "laryngoscopy",
+      "title": "Laryngoscopy",
+      "text": "A camera view of the voice box. It helps check hoarse voice, throat pain and swallowing problems.",
+      "caption": "Laryngoscopy: a camera view of the voice box",
+      "focus": {
+        "x": 40,
+        "y": 50
+      },
+      "rotate": 180,
+      "zoom": 1.1,
+      "image": "https://cdn.sanity.io/images/7b8irdto/production/43ed5b9806492c7c3d77733047964497fffe15c5-1057x752.jpg?w=1200&auto=format",
+      "alt": "Laryngoscopy view of the voice box showing the vocal cords, airway and epiglottis",
+      "services": [
+        "laryngoscopy"
       ]
     },
     {

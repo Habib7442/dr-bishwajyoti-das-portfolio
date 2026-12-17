@@ -295,9 +295,8 @@ export const booking = {
   timeSlots: ["2:30–4:00 PM", "4:00–6:00 PM", "6:00–7:30 PM", "7:30–9:00 PM"] as const,
   /** labels shown in the select on phones; the WhatsApp message always uses the full slot */
   timeSlotsShort: ["2:30–4", "4–6", "6–7:30", "7:30–9"] as const,
-  /** same-day bookings allowed only before this hour (24h, Asia/Kolkata) */
-  // the answer to "Can I book for the same day?" (edited in the admin) names this hour too
-  sameDayCutoffHour: 9,
+  /** when each slot ends (24h, Asia/Kolkata): a slot of today can be booked until then */
+  timeSlotEnds: ["16:00", "18:00", "19:30", "21:00"] as const,
   /** 0 = Sunday */
   closedWeekdays: [0] as number[],
   timeZone: "Asia/Kolkata",

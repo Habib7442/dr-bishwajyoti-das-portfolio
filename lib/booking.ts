@@ -21,7 +21,7 @@ export const PHONE_RE = /^[6-9]\d{9}$/;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-/** Current date (YYYY-MM-DD) and hour in the chamber's time zone. Call only in the browser / at submit time. */
+/** Current date (YYYY-MM-DD) and time (HH:MM, 24h) in the chamber's time zone. Call only in the browser / at submit time. */
 export function nowInChamberTz(now: Date = new Date()) {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en-CA", {
@@ -30,13 +30,17 @@ export function nowInChamberTz(now: Date = new Date()) {
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
+      minute: "2-digit",
       hourCycle: "h23",
     })
       .formatToParts(now)
       .map((p) => [p.type, p.value]),
   );
-  return { today: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
+  return { today: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
 }
+
+/** Is this slot (by default the last one) already over today? */
+const isOver = (time: string, slot = booking.timeSlotEnds.length - 1) => time >= booking.timeSlotEnds[slot];
 
 const weekday = (isoDate: string) => new Date(`${isoDate}T00:00:00Z`).getUTCDay();
 
@@ -57,15 +61,19 @@ export function validateField<K extends keyof BookingForm>(key: K, form: Booking
       return form.problem ? undefined : "Please choose what the problem is about";
     case "date": {
       if (!form.date) return "Please pick a date";
-      const { today, hour } = nowInChamberTz(now);
+      const { today, time } = nowInChamberTz(now);
       if (form.date < today) return "Date can't be in the past";
       if (booking.closedWeekdays.includes(weekday(form.date))) return "Chamber is closed on Sundays";
-      if (form.date === today && hour >= booking.sameDayCutoffHour)
-        return "Same-day booking closes at 9 AM, please pick tomorrow or later";
+      if (form.date === today && isOver(time)) return "The chamber is closed for today, please pick another day";
       return undefined;
     }
-    case "slot":
-      return form.slot ? undefined : "Please choose a time slot";
+    case "slot": {
+      if (!form.slot) return "Please choose a time slot";
+      const { today, time } = nowInChamberTz(now);
+      // after the last slot the date has its own message
+      const over = form.date === today && !isOver(time) && isOver(time, booking.timeSlots.indexOf(form.slot));
+      return over ? "This time is over for today, please pick a later one" : undefined;
+    }
     case "note":
       return form.note.length > booking.noteMax ? `Note must be ${booking.noteMax} characters or fewer` : undefined;
   }
