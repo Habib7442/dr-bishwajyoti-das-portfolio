@@ -9,7 +9,7 @@ function Block({ className }: { className?: string }) {
 function Skeleton({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     // data-route-loader: RouteProgress keeps the top bar running until this fallback is gone
-    <div data-route-loader role="status" aria-live="polite" className={cn("min-h-[70svh] animate-loader-in", className)}>
+    <div data-route-loader role="status" aria-live="polite" className={cn("min-h-lvh animate-loader-in", className)}>
       <span className="sr-only">Loading…</span>
       <div aria-hidden className="mx-auto max-w-[1200px] px-6 lg:px-16">
         {children}
