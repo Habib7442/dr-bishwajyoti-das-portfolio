@@ -117,7 +117,6 @@ function ApproachCards({ titleAs }: { titleAs: "h3" | "h4" }) {
         return (
           <RevealItem
             key={a.title}
-            as="article"
             role="listitem"
             y={32}
             className={cn(
