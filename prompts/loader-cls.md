@@ -2,7 +2,7 @@
 
 ## Goal
 
-Lighthouse (desktop, 19 December 2026) reports Cumulative Layout Shift 0.3 on the home page. The only moving element is `footer#site-footer`. A local desktop Lighthouse run reproduced it (0.3 on the footer in 1 of 2 runs). Google counts CLS above 0.1 as poor, and it is part of the Performance and "Agentic Browsing" scores.
+Lighthouse (desktop, 19 December 2026) reports Cumulative Layout Shift 0.3 on the home page. The only moving element is `footer#site-footer`. A local desktop Lighthouse run reproduced it (0.3 on the footer in 1 of 2 runs). Google rates CLS of 0.1 or less as good, above 0.1 up to 0.25 as needing improvement, and above 0.25 as poor, so 0.3 is poor. CLS is part of the Performance and "Agentic Browsing" scores.
 
 ## Cause
 
@@ -49,7 +49,7 @@ Unchanged: `role="status"`, `aria-live="polite"`, the "Loading…" text, and red
 
 ## Checks to run
 
-`npx tsc --noEmit`, `npm run lint`, `npm run build`. Then Lighthouse with `--preset=desktop` 5 times and mobile 3 times against the built site, plus a screenshot of the loader with network throttling.
+`npx tsc --noEmit`, `npm run lint`, `npm run build`. Then Lighthouse with `--preset=desktop` 5 times and mobile 5 times against the built site, plus a screenshot of the loader with network throttling.
 
 ## Manual test steps after release
 
