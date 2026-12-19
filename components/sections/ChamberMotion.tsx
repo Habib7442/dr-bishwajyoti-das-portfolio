@@ -99,7 +99,7 @@ export function ScheduleList({ schedule, timeZone, className }: { schedule: Sche
               {d.day}
               {isToday && <span className="ml-2 text-[11px] tracking-[0.08em] uppercase">Today</span>}
             </dt>
-            <dd className={cn("tabular-nums", closed && !isToday && "text-white/50")}>
+            <dd className={cn("tabular-nums", closed && !isToday && "text-white/60")}>
               {closed ? "Closed" : `${formatTime(d.open!)} – ${formatTime(d.close!)}`}
             </dd>
           </motion.div>

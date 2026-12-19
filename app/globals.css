@@ -139,6 +139,53 @@
   transition: none !important;
 }
 
+/*
+ * Hero load sequence (components/sections/HeroMotion.tsx), in CSS so it starts with the first paint instead of
+ * waiting for JavaScript. Set per element: --delay, --dur, --rise (distance; 100% = the word's own height).
+ * Only opacity, translate and scale (not transform), so Tailwind's skew on the highlighter bar keeps working.
+ * Reduced motion: fades only, the bar shows at once (DESIGN.md motion rules).
+ */
+.hero-rise {
+  animation: hero-rise var(--dur, 0.7s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+.hero-zoom {
+  animation: hero-zoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+.hero-bar {
+  animation: hero-bar 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 16px);
+  }
+}
+/* zoom only, no fade: the backdrop image is the LCP element, and Chrome only counts it once it's painted visibly */
+@keyframes hero-zoom {
+  from {
+    scale: 1.03;
+  }
+}
+@keyframes hero-bar {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation-name: hero-fade;
+  }
+  .hero-zoom,
+  .hero-bar {
+    animation: none;
+  }
+}
+
 /* very subtle printed-paper grain (use with opacity-[0.04]) */
 @utility grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

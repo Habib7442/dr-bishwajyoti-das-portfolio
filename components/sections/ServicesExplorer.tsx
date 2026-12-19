@@ -116,7 +116,7 @@ export function ServicesGrid({
               {/* above the stretched link, so it keeps its own action */}
               <Link
                 href={bookingPageHref(s.problem)}
-                aria-label={`Book an appointment for ${s.title}`}
+                aria-label={`Book for this: ${s.title}`}
                 className="group/link relative z-10 mt-6 inline-flex h-11 items-center gap-1.5 self-start text-sm font-medium text-primary"
               >
                 <span className="underline-offset-4 group-hover/link:underline">Book for this</span>

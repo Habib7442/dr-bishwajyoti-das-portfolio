@@ -66,7 +66,7 @@ function Card({ g }: { g: WhoGroup }) {
         <div className="mt-auto pt-8">
           <BookForLink
             problem={g.problem}
-            label={`Book an appointment for ${g.title}: ${g.problem} problem`}
+            label={`Book for ${g.title}: ${g.problem} problem`}
             className="group/link inline-flex h-11 items-center gap-1.5 text-sm font-medium text-primary"
           >
             <span className="underline-offset-4 group-hover/link:underline">Book for {g.title}</span>
@@ -87,7 +87,7 @@ export function WhoWeHelp() {
     <section id="who-we-help" aria-labelledby="who-title" className="relative bg-soft py-24 md:py-36">
       <div className="mx-auto max-w-[1200px] px-6 text-center lg:px-16">
         <FadeUpBlock>
-          <p className="text-xs font-medium tracking-[0.08em] text-ink/60 uppercase">{whoWeHelp.eyebrow}</p>
+          <p className="text-xs font-medium tracking-[0.08em] text-ink/70 uppercase">{whoWeHelp.eyebrow}</p>
         </FadeUpBlock>
         <WhoTitle
           id="who-title"

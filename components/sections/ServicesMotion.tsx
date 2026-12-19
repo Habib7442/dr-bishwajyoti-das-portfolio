@@ -125,7 +125,7 @@ function Row({ s, index, animateOpen }: { s: ServiceRow; index: number; animateO
             <p className="max-w-[40ch] text-[15px] leading-[1.65] text-ink/80">{s.short}</p>
             <BookForLink
               problem={s.problem}
-              label={`Book an appointment for ${s.title}`}
+              label={`Book for this: ${s.title}`}
               className="group/link mt-6 inline-flex h-11 items-center gap-1.5 text-sm font-medium text-primary"
             >
               <span className="underline-offset-4 group-hover/link:underline">Book for this</span>

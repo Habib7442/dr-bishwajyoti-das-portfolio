@@ -87,7 +87,7 @@ export function Intro() {
                   {telHref && (
                     <a
                       href={telHref}
-                      aria-label={`Call ${site.name}`}
+                      aria-label={`${site.phone}, call ${site.name}`}
                       className="font-heading text-[22px] font-medium whitespace-nowrap text-accent underline decoration-accent/60 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-accent"
                     >
                       {site.phone}

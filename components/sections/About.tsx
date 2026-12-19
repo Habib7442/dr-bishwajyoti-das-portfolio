@@ -126,9 +126,12 @@ function ApproachCards({ titleAs }: { titleAs: "h3" | "h4" }) {
             )}
           >
             <div className="flex items-start justify-between">
-              <span aria-hidden className="font-heading text-[64px] leading-none font-semibold tracking-[-0.04em] text-primary/25">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              {/* decorative number drawn by CSS (::before), so the contrast check doesn't treat the faded digits as text */}
+              <span
+                aria-hidden
+                data-n={String(i + 1).padStart(2, "0")}
+                className="font-heading text-[64px] leading-none font-semibold tracking-[-0.04em] text-primary/25 before:content-[attr(data-n)]"
+              />
               <span aria-hidden className="grid size-12 place-items-center rounded-full bg-primary text-white">
                 <Icon className="size-[22px]" strokeWidth={1.5} />
               </span>
