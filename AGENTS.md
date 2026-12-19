@@ -33,7 +33,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
 5. About the Doctor (with a highlights carousel)
 6. Chamber & Timings
 7. Who We Help
-8. Reviews (hidden until there are real reviews)
+8. Reviews (off: `SHOW_REVIEWS = false` in `data/reviews.ts`, because of the NMC advertising rules of 6 October 2026)
 9. FAQ
 10. CTA band
 11. Footer
@@ -46,7 +46,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/about`: the About section with its statement as the `h1`
     - `/chamber`: the Chamber section (`h1`) + CTA
     - `/faq`: the FAQ section (`h1`) + CTA; FAQPage JSON-LD stays on `/` only
-    - `/reviews`: real reviews only; a 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden". It is "fallback" now (the Google Business Profile link is set), so the "Your feedback matters" band, nav link and page are live
+    - `/reviews`: real reviews only. A 404 (and no nav/footer/sitemap entry) while `reviewsState()` is "hidden", which it always is while `SHOW_REVIEWS` is false (NMC rules, see §4)
     - `/blog`: published articles. With none, only the intro and the "Ask on WhatsApp" band (the "Coming soon" topic cards were removed at the client's request)
     - `/blog/[slug]`: one page per article the doctor writes in the admin (`data/posts.ts`), with BlogPosting + BreadcrumbList JSON-LD
     - `/services/[slug]`: one page per service in `services` (the doctor's own list of 11 + Snoring), with intro, signs, visit steps, related services and BreadcrumbList + MedicalWebPage JSON-LD; old slugs, and services hidden in the admin, redirect in `next.config.ts`
@@ -135,6 +135,7 @@ For UI tasks, also include:
 - **FAQs, reviews and gallery photos come from the CMS too.** The pull script writes the shown ones to `data/generated/extras.json`. Never hand-edit the JSON. The answers about timings, fee and address (`AUTO_FAQS`) are built from the profile in `data/faqs.ts`. At least one question and one photo must be shown, or the pull stops.
 - **Placeholders:** any value starting with `TODO` must render as a *visible* placeholder (the `todo` utility / `<Field>`). Never replace a TODO with an invented value.
 - **Never invent facts about the doctor.** This covers qualifications, years of experience, registration number, memberships, awards, phone numbers, success rates and patient counts. If something is unknown, leave it as TODO.
+- **Reviews are off** (`SHOW_REVIEWS = false` in `data/reviews.ts`). The NMC's "Guidelines on Ethical Advertising and Public Communication" (6 October 2026) say a doctor shall not request or share patient reviews or testimonials for promotion, and allow no "best" or comparative claims. Don't add review cards, ratings or "Write a review" links anywhere. A neutral link to the doctor's Google profile is fine. Turn reviews back on only if the doctor decides so.
 - **Never invent reviews or testimonials.**
   - Reviews must be real, copied from Google or Justdial, with permission. The pull stops on one without a link to the original or without the doctor's confirmation.
   - With fewer than 2 real reviews and no review/listing URLs in `reviewSummary` (the listing link is the Google link from the profile), the Reviews section and its nav link stay hidden. With URLs only, a "Your feedback matters" band shows instead (`reviewsState()` in `data/reviews.ts`).
@@ -222,7 +223,7 @@ For UI tasks, also include:
   | 4 | About | `section` |
   | 5 | Chamber | `primary` |
   | 6 | Who We Help | `soft` |
-  | 7 | Reviews | `primary` |
+  | 7 | Reviews (off, see §4) | `primary` |
   | 8 | FAQ | white |
   | 9 | CTA | `accent` (sky) |
   | 10 | Footer | `primary` |
