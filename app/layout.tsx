@@ -34,6 +34,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-base font-sans text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString() }} />
+        {/* JavaScript off: Motion's scroll reveals stay at their start state (inline opacity 0 / scale 0), so show
+            them as they look after the reveal. Ignored when JavaScript runs. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style^="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}[style^="transform:scale"]{transform:none!important}</style>',
+          }}
+        />
         <MotionProvider>
           {/* useSearchParams needs a Suspense boundary to prerender (cacheComponents) */}
           <Suspense fallback={null}>

@@ -151,3 +151,7 @@ The navbar and footer stay visible the whole time.
 5. Back/forward: the bar runs and the page changes.
 6. With reduced motion turned on (OS setting): no wave pulse, no shimmer, no rise, just fades.
 7. Lighthouse (mobile) on `/` and `/services`: Performance ≥ 90.
+
+## Later change (19 Dec 2026)
+
+The home page (`/`) no longer has a `loading.tsx`. Going to Home shows the top progress bar and the fade-up only. See `prompts/js-blocking-time.md`.

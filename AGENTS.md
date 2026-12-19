@@ -53,7 +53,7 @@ Main user flow: land on the hero → scan the services → read about the doctor
     - `/surgeries`, `/endoscopy`, `/allergy-clinic`: hub pages from `hubs` in `data/services.ts` (intro + service cards), and `/conditions`: A–Z `conditions` linking to service pages (`prompts/hub-pages.md`; the doctor asked for these)
     - `/gallery` + `/gallery/[slug]`: "What the doctor sees" photos from the admin (`data/scopeViews.ts`); a hidden photo redirects to `/gallery` in `next.config.ts`
     - `app/not-found.tsx`: custom 404 inside the layout (navbar + footer)
-16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up
+16. Route loading states: `RouteProgress` top bar, `loading.tsx` per route (`PageLoader`, skeletons for `/services` and `/reviews`), `app/template.tsx` fade-up. **The home page has no `loading.tsx`, so don't add one:** React sends a finished Suspense block over 12,800 bytes after its fallback and swaps it in with a script. That lays the page out twice, shows only the loader with JavaScript off, and roughly doubled mobile blocking time (`prompts/js-blocking-time.md`)
 
 Do not overbuild. No blog comments, search, tags or feeds, no admin panel, login or database in this repo (the CMS is a separate project, `../dr-biswajyoti-das-admin`, see §4 and §6), no contact-form backend, no extra pages (beyond `/privacy`, `/book`, `/services`, `/services/[slug]`, `/about`, `/chamber`, `/faq`, `/reviews`, `/blog`, `/blog/[slug]`, `/gallery`, `/surgeries`, `/endoscopy`, `/allergy-clinic`, `/conditions`), no dark mode, no i18n, no analytics unless asked.
 
